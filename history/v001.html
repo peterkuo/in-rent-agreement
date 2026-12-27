@@ -1,0 +1,1802 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="IN 11-Month Rent Check — estimate Indian 11-month Leave &amp; License stamp duty, city-wise security deposit, annual escalation (5–10%), and move-in/move-out checklist offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IN 11-Month Rent Check">
+  <meta property="og:description" content="Indian 11-month Leave &amp; License stamp duty estimate, security deposit (2–10 months by city), 5–10% escalation, and move-out checklist.">
+  <title>IN 11-Month Rent Check</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #252f28;
+  --muted: #5b665e;
+  --accent: #2f5746;
+  --accent-soft: #e6eee9;
+  --warn: #9a5b13;
+  --warn-soft: #fbf2e1;
+  --danger: #a63429;
+  --danger-soft: #faeae8;
+  --line: #e2e0d5;
+  --soft: #ebe8dd;
+  --radius: 14px;
+  --tap-min: 44px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box }
+
+/* Keep the backdrop full-bleed and the header below the upper blur. */
+:root { --top-gap: 40px }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px) }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 28px }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+
+main {
+  width: min(100%, 48rem);
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title-row strong {
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.region-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  user-select: text;
+}
+
+.beta-tag { color: var(--muted); font-weight: 500 }
+.byline { color: var(--muted); opacity: 0.85 }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+button, select, input[type="number"], #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  font: inherit;
+  border: 0;
+  border-radius: 11px;
+  background: var(--soft);
+  color: inherit;
+  padding: 8px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+button:active { filter: brightness(0.92) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-card { gap: 10px }
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-pill[data-status="warn"],
+.status-pill[data-tds="on"] { background: var(--warn-soft); color: var(--warn) }
+.status-pill[data-status="alert"] { background: var(--danger-soft); color: var(--danger) }
+.status-tds[data-tds="off"] { background: var(--soft); color: var(--muted) }
+
+.hero-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#upfrontValue {
+  font-size: clamp(2.05rem, 7vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hero-break {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.hb-item {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hb-item strong { font-size: 0.94rem }
+.num { font-variant-numeric: tabular-nums }
+.muted { color: var(--muted); font-size: 0.8rem }
+.accent-text { color: var(--accent) }
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  min-height: 46px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mode-btn {
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  min-height: 46px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  line-height: 1.25;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.stepper button {
+  min-width: 48px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--soft);
+}
+
+.stepper input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  cursor: text;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.esc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.esc-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pill-sm {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.pill-sm[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bd-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bd-cell span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.bd-cell strong {
+  font-size: 0.92rem;
+}
+
+.method-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  padding: 7px 10px;
+  border-radius: 0 8px 8px 0;
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.svg-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+#rentSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  flex: 1 1 12rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 8px 14px;
+}
+
+.btn-ico {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.chk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.chk-row[data-done="true"] {
+  opacity: 0.74;
+  background: var(--accent-soft);
+  border-color: #c8dbd0;
+}
+
+.chk-btn {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -9px 0 -9px -9px;
+  padding: 10px;
+  background: transparent;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chk-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+}
+
+.chk-row[data-done="true"] .chk-box {
+  background: var(--accent);
+  color: #fff;
+}
+
+.chk-ico {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chk-text {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  user-select: text;
+}
+
+.chk-row[data-done="true"] .chk-text {
+  text-decoration: line-through;
+}
+
+.checklist-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .mode-row { grid-template-columns: 1fr }
+  .num-grid { grid-template-columns: 1fr }
+  .esc-row { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .hero-break { grid-template-columns: 1fr }
+}
+
+/* Help dialog & template update/history/footer rules */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+h2 { margin: 0 }
+h3 { margin: 1rem 0 .25rem; font-size: 1rem }
+p { margin-top: .25rem }
+
+.btn-share {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid #c8dbd0;
+}
+
+.help-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center }
+footer a, summary { color: var(--accent); cursor: pointer }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+
+#update[hidden] { display: none }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; margin-top: 12px }
+#update:disabled { opacity: .6 }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: .94rem }
+#offline { overflow-wrap: anywhere }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line, #d3d3c9); overflow-wrap: anywhere }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer }
+#versions[open] { padding-bottom: 10px }
+#versions p { margin: 6px 0 12px; font-size: .94rem; line-height: 1.5 }
+.current-version { font-weight: 600 }
+#pastVersions { list-style: none; padding: 0; margin: 0 }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line, #d3d3c9); flex-wrap: wrap }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums }
+#pastVersions time { display: block; font-weight: 400; font-size: .85rem; color: var(--muted) }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100% }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer }
+#versions [hidden] { display: none }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+#pastVersions a:active { opacity: .72 }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .92rem;
+  max-width: min(92vw, 26rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+#toast:popover-open, #toast.show { opacity: 1 }
+#toast.has-action { pointer-events: auto }
+#undoBtn[hidden] { display: none }
+#undoBtn {
+  min-width: auto;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">IN 11-Month Rent Check</strong>
+          <span class="region-badge" data-text="regionBadge">IN Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Upfront move-in cash needed</span>
+        <div class="pill-group">
+          <span id="statusPill" class="status-pill" data-status="safe">11m · Reg. Act s.17 Exempt</span>
+          <span id="tdsPill" class="status-pill status-tds" data-tds="off">Below ₹50k TDS threshold</span>
+        </div>
+      </div>
+      <div class="hero-metric">
+        <output id="upfrontValue" dir="ltr">₹0</output>
+      </div>
+      <div class="hero-break">
+        <div class="hb-item">
+          <span class="muted" data-text="heroBreakRent">1st mo. rent</span>
+          <strong id="hbRent" class="num" dir="ltr">₹0</strong>
+        </div>
+        <div class="hb-item">
+          <span id="hbDepositLabel" class="muted">Deposit (6 mo.)</span>
+          <strong id="hbDeposit" class="num" dir="ltr">₹0</strong>
+        </div>
+        <div class="hb-item">
+          <span class="muted" data-text="heroBreakStamp">Stamp &amp; reg.</span>
+          <strong id="hbStampReg" class="num" dir="ltr">₹0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <span class="label" data-text="cityLabel">City / State Stamp Rules</span>
+        <div class="city-grid" role="group">
+          <button type="button" class="seg-btn" data-city="mh" data-text="cityMh">Mumbai / Pune (MH)</button>
+          <button type="button" class="seg-btn" data-city="ka" data-text="cityKa">Bengaluru (KA)</button>
+          <button type="button" class="seg-btn" data-city="dl" data-text="cityDl">Delhi NCR (DL)</button>
+          <button type="button" class="seg-btn" data-city="tg" data-text="cityTg">Hyderabad (TG)</button>
+          <button type="button" class="seg-btn" data-city="tn" data-text="cityTn">Chennai (TN)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="termLabel">Agreement Term</span>
+        <div class="mode-row" role="group">
+          <button type="button" class="mode-btn" data-term="11" data-text="term11">11 Months (Leave &amp; License)</button>
+          <button type="button" class="mode-btn" data-term="12" data-text="term12">12 Months (Triggers Reg. Act s.17)</button>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="rent" class="label" data-text="rentLabel">Monthly Rent (INR)</label>
+          <div class="stepper">
+            <button id="rentDown" type="button" aria-label="-2500">−2.5k</button>
+            <input id="rent" type="number" inputmode="numeric" min="3000" max="500000" step="500" value="35000">
+            <button id="rentUp" type="button" aria-label="+2500">+2.5k</button>
+          </div>
+          <input id="rentRange" type="range" min="5000" max="150000" step="1000" value="35000" aria-label="Monthly Rent slider">
+        </div>
+
+        <div class="field">
+          <label for="deposit" class="label" data-text="depositLabel">Security Deposit (Months)</label>
+          <div class="stepper">
+            <button id="depositDown" type="button" aria-label="-1 month">−1m</button>
+            <input id="deposit" type="number" inputmode="numeric" min="1" max="10" step="1" value="6">
+            <button id="depositUp" type="button" aria-label="+1 month">+1m</button>
+          </div>
+          <input id="depositRange" type="range" min="1" max="10" step="1" value="6" aria-label="Deposit months slider">
+          <small id="mtaNote" class="muted num"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="esc-head">
+          <span class="label" data-text="escLabel">Annual Escalation (5–10%)</span>
+          <strong id="escReadout" class="num" dir="ltr">5%</strong>
+        </div>
+        <div class="esc-row" role="group">
+          <button type="button" class="pill-sm" data-esc="5">5%</button>
+          <button type="button" class="pill-sm" data-esc="6">6%</button>
+          <button type="button" class="pill-sm" data-esc="7">7%</button>
+          <button type="button" class="pill-sm" data-esc="8">8%</button>
+          <button type="button" class="pill-sm" data-esc="9">9%</button>
+          <button type="button" class="pill-sm" data-esc="10">10%</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card breakdown-card">
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdDeposit">Security Deposit</span>
+          <strong id="bdDeposit" class="num" dir="ltr">₹0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdStamp">Est. Stamp Duty</span>
+          <strong id="bdStamp" class="num" dir="ltr">₹0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdReg">Est. Reg. Fee</span>
+          <strong id="bdReg" class="num" dir="ltr">₹0</strong>
+        </div>
+        <div class="bd-cell">
+          <span id="bdYear2Label">Year-2 Rent (+5%)</span>
+          <strong id="bdYear2" class="num accent-text" dir="ltr">₹0</strong>
+        </div>
+      </div>
+
+      <p id="stampMethodNote" class="method-note"></p>
+
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="escChartTitle">Upfront Mix &amp; 3-Year Rent Escalation</h2>
+      </div>
+      <div class="svg-wrap">
+        <svg id="rentSvg" viewBox="0 0 600 164" role="img" aria-label="Upfront cost breakdown and 3-year rent escalation chart"></svg>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+
+    <section class="card checklist-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="checklistTitle">Move-In &amp; Move-Out Checklist</h2>
+        <span id="checklistProgress" class="status-pill num" data-status="safe">0/12 done</span>
+      </div>
+
+      <div class="mode-row" role="tablist">
+        <button type="button" class="mode-btn" data-phase="movein" data-text="tabMoveIn">Before Signing &amp; Move-In</button>
+        <button type="button" class="mode-btn" data-phase="moveout" data-text="tabMoveOut">Move-Out &amp; Refund</button>
+      </div>
+
+      <ul id="checklistItems" class="checklist"></ul>
+
+      <div class="checklist-foot">
+        <button id="clearChecks" type="button" class="btn-ghost" data-text="clearChecks">Clear checks</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" class="btn-share" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Legal Basis (India)</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=in-rent-agreement&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A)-class India-specific app: UI supports Hindi (hi) + English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "IN 11-Month Rent Check",
+    "regionBadge": "IN Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Rules",
+    "close": "Close",
+    "heroLabel": "Upfront move-in cash needed",
+    "statusExempt": "11m · Reg. Act s.17 Exempt",
+    "statusMandatoryCity": "11m · State e-Reg. Required",
+    "status12m": "12m · Mandatory Reg. (s.17)",
+    "tdsNotice": "Rent > ₹50k: 2% TDS (Sec 194-IB)",
+    "tdsOk": "Below ₹50k TDS threshold",
+    "heroBreakRent": "1st mo. rent",
+    "heroBreakDeposit": "Deposit ({m} mo.)",
+    "heroBreakStamp": "Stamp & reg.",
+    "cityLabel": "City / State Stamp Rules",
+    "cityMh": "Mumbai / Pune (MH)",
+    "cityKa": "Bengaluru (KA)",
+    "cityDl": "Delhi NCR (DL)",
+    "cityTg": "Hyderabad (TG)",
+    "cityTn": "Chennai (TN)",
+    "termLabel": "Agreement Term",
+    "term11": "11 Months (Leave & License)",
+    "term12": "12 Months (Triggers Reg. Act s.17)",
+    "rentLabel": "Monthly Rent (INR)",
+    "depositLabel": "Security Deposit (Months)",
+    "depositMtaNote": "Model Tenancy Act residential cap: 2 mo. (₹{mta})",
+    "escLabel": "Annual Escalation (5–10%)",
+    "bdDeposit": "Security Deposit",
+    "bdStamp": "Est. Stamp Duty",
+    "bdReg": "Est. Reg. Fee",
+    "bdYear2": "Year-2 Rent (+{p}%)",
+    "stampNoteMh": "MH Art. 36A: 0.25% on rent + 10% notional deposit interest + ₹1,000 e-Reg (s.55).",
+    "stampNoteKa": "KA Art. 30: 0.5% of term rent (min ₹500). Unregistered 11m often uses ₹500 e-stamp.",
+    "stampNoteDl": "DL Art. 35: 2% avg. annual rent (formal). Informal 11m often uses ₹100–₹500 e-stamp.",
+    "stampNoteTg": "TG Art. 31: 0.4% of term rent. Unregistered 11m often uses ₹100–₹500 e-stamp.",
+    "stampNoteTn": "TN Art. 35: 1% of term rent + TNRRRLT online tenancy registration.",
+    "escChartTitle": "Upfront Mix & 3-Year Rent Escalation",
+    "escY1": "Yr 1",
+    "escY2": "Yr 2",
+    "escY3": "Yr 3",
+    "copySummary": "Copy summary",
+    "reset": "Reset",
+    "copied": "Summary copied to clipboard.",
+    "copyFallback": "Copy failed. Please select and copy from screen.",
+    "resetDone": "Inputs reset to city defaults.",
+    "undo": "Undo",
+    "checklistTitle": "Move-In & Move-Out Checklist",
+    "tabMoveIn": "Before Signing & Move-In",
+    "tabMoveOut": "Move-Out & Refund",
+    "checklistCount": "{done}/{total} done",
+    "clearChecks": "Clear checks",
+    "checksCleared": "Checklist cleared.",
+    "item_in-pan": "Verify owner title/tax receipt & landlord PAN (mandatory if annual rent > ₹1L for HRA, or > ₹50k/mo for 2% TDS u/s 194-IB).",
+    "item_in-estamp": "Execute on valid state e-Stamp paper (and e-Registration in MH/TN) with 2 witnesses & Aadhaar/ID details.",
+    "item_in-inventory": "Record timestamped photo/video inventory of geyser, AC, fans, plumbing, and wall condition before shifting.",
+    "item_in-meters": "Note opening electricity & water meter readings and confirm past utility/society maintenance dues are zero.",
+    "item_in-society": "Obtain RWA/Society move-in NOC and clarify tenant move-in/lift charges in writing.",
+    "item_in-paint": "Check lock-in, 1–2 mo. notice parity, and painting clause (only fair wear & tear vs. standard deduction).",
+    "item_out-notice": "Send written notice on email/WhatsApp matching agreement notice period (usually 1–2 months) with acknowledgement.",
+    "item_out-bills": "Clear final electricity, piped gas, water, and broadband bills and save paid receipts.",
+    "item_out-gatepass": "Apply for Society/RWA move-out gate pass & NOC at least 3–5 days before shifting.",
+    "item_out-joint": "Do a joint walkthrough with owner/broker against move-in photos and agree on any repair cost in writing.",
+    "item_out-keys": "Hand over all keys, access cards, and parking stickers against a signed handover receipt.",
+    "item_out-refund": "Confirm deposit refund timeline (typically 7–15 days post-handover) and exact bank/UPI transfer details.",
+    "disclaimerShort": "Local estimate only (India 2025–2026 norms). Not official legal, tax, or stamp-valuation advice.",
+    "regionHeading": "Applicable Region & Legal Basis (India)",
+    "regionNotice": "Built strictly for Indian 11-month Leave & License / residential rentals (IN). Stamp duty follows state Stamp Act schedules (MH Art. 36A, KA Art. 30, DL Art. 35, TG Art. 31, TN Art. 35 & TNRRRLT); Registration Act 1908 s.17(1)(d) exempts leases under 12 months from mandatory central registration (Maharashtra s.55 & TN TNRRRLT still mandate online registration). TDS u/s 194-IB is 2% above ₹50,000/mo effective Oct 2024. Always verify exact e-stamp & society rules locally.",
+    "share": "Share",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Unable to share or copy the link.",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "summaryTemplate": "IN 11-Month Rent Check ({city}, {term}m)\nMonthly Rent: ₹{rent} · Deposit: {depM} mo (₹{dep})\nEst. Stamp & Reg.: ₹{stampReg} · Upfront Cash: ₹{upfront}\nYear-2 Rent (+{esc}%): ₹{y2}/mo\nChecklist: {done}/{total} completed"
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "appTitle": "भारत 11-माह किराया और जमा जांच",
+    "regionBadge": "केवल भारत (IN)",
+    "language": "भाषा",
+    "auto": "स्वतः",
+    "help": "सहायता व नियम",
+    "close": "बंद करें",
+    "heroLabel": "शिफ्टिंग के लिए शुरुआती नकद राशि",
+    "statusExempt": "11 माह · पंजीकरण अधिनियम s.17 से छूट",
+    "statusMandatoryCity": "11 माह · राज्य ई-पंजीकरण अनिवार्य",
+    "status12m": "12 माह · अनिवार्य पंजीकरण (s.17)",
+    "tdsNotice": "किराया > ₹50k: 2% TDS (धारा 194-IB)",
+    "tdsOk": "₹50k TDS सीमा से नीचे",
+    "heroBreakRent": "पहला किराया",
+    "heroBreakDeposit": "जमा ({m} माह)",
+    "heroBreakStamp": "स्टाम्प व पंजी.",
+    "cityLabel": "शहर / राज्य स्टाम्प नियम",
+    "cityMh": "मुंबई / पुणे (MH)",
+    "cityKa": "बेंगलुरु (KA)",
+    "cityDl": "दिल्ली NCR (DL)",
+    "cityTg": "हैदराबाद (TG)",
+    "cityTn": "चेन्नई (TN)",
+    "termLabel": "अनुबंध अवधि",
+    "term11": "11 माह (लीव एंड लाइसेंस)",
+    "term12": "12 माह (धारा 17 पंजीकरण लागू)",
+    "rentLabel": "मासिक किराया (₹)",
+    "depositLabel": "सिक्योरिटी डिपॉजिट (माह)",
+    "depositMtaNote": "मॉडल टेनेंसी एक्ट आवासीय सीमा: 2 माह (₹{mta})",
+    "escLabel": "वार्षिक किराया वृद्धि (5–10%)",
+    "bdDeposit": "सिक्योरिटी डिपॉजिट",
+    "bdStamp": "अनुमानित स्टाम्प शुल्क",
+    "bdReg": "पंजीकरण शुल्क",
+    "bdYear2": "वर्ष-2 किराया (+{p}%)",
+    "stampNoteMh": "MH Art. 36A: किराए + 10% काल्पनिक ब्याज पर 0.25% + ₹1,000 ई-पंजीकरण (s.55)।",
+    "stampNoteKa": "KA Art. 30: कुल किराए का 0.5% (न्यूनतम ₹500)। अपंजीकृत 11 माह में ₹500 ई-स्टाम्प प्रचलित।",
+    "stampNoteDl": "DL Art. 35: औसत वार्षिक किराए का 2% (औपचारिक)। 11 माह में ₹100–₹500 ई-स्टाम्प प्रचलित।",
+    "stampNoteTg": "TG Art. 31: कुल किराए का 0.4%। अपंजीकृत 11 माह में ₹100–₹500 ई-स्टाम्प प्रचलित।",
+    "stampNoteTn": "TN Art. 35: कुल किराए का 1% + TNRRRLT ऑनलाइन किरायेदारी पंजीकरण।",
+    "escChartTitle": "शुरुआती खर्च और 3-वर्ष किराया वृद्धि",
+    "escY1": "वर्ष 1",
+    "escY2": "वर्ष 2",
+    "escY3": "वर्ष 3",
+    "copySummary": "सारांश कॉपी करें",
+    "reset": "रीसेट",
+    "copied": "सारांश क्लिपबोर्ड पर कॉपी हो गया।",
+    "copyFallback": "कॉपी विफल। कृपया स्क्रीन से चुनकर कॉपी करें।",
+    "resetDone": "मान शहर के डिफ़ॉल्ट पर रीसेट हो गए।",
+    "undo": "पूर्ववत",
+    "checklistTitle": "चेक-इन और चेक-आउट सूची",
+    "tabMoveIn": "हस्ताक्षर व प्रवेश से पहले",
+    "tabMoveOut": "खाली करते समय व रिफंड",
+    "checklistCount": "{done}/{total} पूर्ण",
+    "clearChecks": "चेक साफ करें",
+    "checksCleared": "चेकलिस्ट साफ कर दी गई।",
+    "item_in-pan": "मकान मालिक का स्वामित्व व PAN जांचें (HRA > ₹1 लाख/वर्ष या 2% TDS u/s 194-IB > ₹50k/माह हेतु आवश्यक)।",
+    "item_in-estamp": "वैध राज्य ई-स्टाम्प पेपर (और MH/TN में ई-पंजीकरण) पर 2 गवाहों व आधार/ID के साथ अनुबंध करें।",
+    "item_in-inventory": "शिफ्टिंग से पहले गीज़र, AC, पंखे, नल और दीवारों की समय-मुद्रित फोटो/वीडियो सूची बनाएं।",
+    "item_in-meters": "बिजली व पानी मीटर की शुरुआती रीडिंग नोट करें और पुराने बकाया शून्य होने की पुष्टि करें।",
+    "item_in-society": "सोसाइटी/RWA से मूव-इन NOC लें और शिफ्टिंग/लिफ्ट शुल्क लिखित में स्पष्ट करें।",
+    "item_in-paint": "लॉक-इन अवधि, 1–2 माह की समान नोटिस अवधि और पेंटिंग कटौती की शर्त ध्यान से जांचें।",
+    "item_out-notice": "अनुबंध के अनुसार (आमतौर पर 1–2 माह पहले) ईमेल/व्हाट्सएप पर लिखित नोटिस भेजकर पावती लें।",
+    "item_out-bills": "अंतिम बिजली, गैस, पानी और ब्रॉडबैंड बिल चुकाएं और रसीदें संभाल कर रखें।",
+    "item_out-gatepass": "शिफ्टिंग से कम से कम 3–5 दिन पहले सोसाइटी गेट पास और NOC के लिए आवेदन करें।",
+    "item_out-joint": "चेक-इन फोटो से मिलान कर मकान मालिक के साथ संयुक्त निरीक्षण करें और मरम्मत राशि लिखित तय करें।",
+    "item_out-keys": "सभी चाबियाँ, एक्सेस कार्ड और पार्किंग स्टिकर सौंपकर हस्ताक्षरित हैंडओवर रसीद लें।",
+    "item_out-refund": "डिपॉजिट वापसी की समय-सीमा (आमतौर पर 7–15 दिन) और बैंक/UPI विवरण की पुष्टि करें।",
+    "disclaimerShort": "केवल स्थानीय अनुमान हेतु (भारत 2025–2026 नियम)। यह आधिकारिक कानूनी या कर सलाह नहीं है।",
+    "regionHeading": "लागू क्षेत्र व कानूनी आधार (भारत)",
+    "regionNotice": "यह टूल विशेष रूप से भारत में 11-माह के लीव एंड लाइसेंस / आवासीय किराये (IN) के लिए है। स्टाम्प शुल्क राज्य स्टाम्प अधिनियम (MH Art. 36A, KA Art. 30, DL Art. 35, TG Art. 31, TN Art. 35 व TNRRRLT) पर आधारित है। पंजीकरण अधिनियम 1908 धारा 17(1)(d) के तहत 12 माह से कम की लीज़ को केंद्रीय पंजीकरण से छूट है (महाराष्ट्र s.55 व तमिलनाडु TNRRRLT में ऑनलाइन पंजीकरण आवश्यक है)। धारा 194-IB के तहत ₹50,000/माह से अधिक किराए पर अक्टूबर 2024 से 2% TDS लागू है।",
+    "share": "शेयर करें",
+    "shareCopied": "लिंक कॉपी हो गया।",
+    "shareFailed": "लिंक शेयर या कॉपी नहीं हो सका।",
+    "moreApps": "TaiOne के अन्य ऐप्स देखें ↗",
+    "moreAppsAria": "TaiOne के अन्य ऐप्स देखें (नए टैब में खुलता है)",
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "वर्तमान संस्करण",
+    "pastHint": "निश्चित संस्करण को अलग सेटिंग्स के साथ नए टैब में खोलें, या उसकी HTML फ़ाइल डाउनलोड करें। आपका वर्तमान ऐप वैसा ही रहेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड",
+    "pastAll": "सभी संस्करण दिखाएं",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "पुनः प्रयास करने के लिए इंटरनेट से जुड़ें और संस्करण इतिहास फिर से खोलें।",
+    "installApple": "Safari में Share → Add to Home Screen → Add पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेनू खोलें और Install या Add to Home screen चुनें। निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन HTML डाउनलोड करें",
+    "browserUpdates": "यह पेज खोलने पर आपका ब्राउज़र अपने आप अपडेट जांचता है।",
+    "updates": "इस इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट जांचें और इंस्टॉल करें” चुनें। नया संस्करण अगली बार खोलने पर लागू होगा।",
+    "downloadHelp": "वर्तमान संस्करण को ऑफ़लाइन HTML फ़ाइल के रूप में सहेजें। इससे इंस्टॉल किया गया ऐप अपडेट नहीं होता। नए संस्करण के लिए फिर से डाउनलोड करें।",
+    "fixedVersion": "यह HTML फ़ाइल ऑनलाइन होने पर भी खुद अपडेट नहीं होती। नए संस्करण के लिए फिर से डाउनलोड करें।",
+    "author": "TaiOne की ध्वनि ताइवान जैसी है। यदि ये छोटे टूल आपका दिन थोड़ा आसान बनाते हैं, तो उम्मीद है ताइवान आपके दिल के थोड़ा और करीब आएगा।",
+    "feedback": "समस्या / सुझाव / अनुरोध भेजें",
+    "checkUpdate": "अपडेट जांचें और इंस्टॉल करें",
+    "checking": "जांच जारी…",
+    "latest": "पहले से ही नवीनतम संस्करण है।",
+    "updated": "अपडेट सहेजा गया। अगली बार ऐप खोलने पर लागू होगा।",
+    "updateFailed": "अपडेट विफल। ऑनलाइन होने पर पुनः प्रयास करें।",
+    "summaryTemplate": "भारत 11-माह किराया जांच ({city}, {term} माह)\nमासिक किराया: ₹{rent} · जमा: {depM} माह (₹{dep})\nअनुमानित स्टाम्प व पंजी.: ₹{stampReg} · शुरुआती नकद: ₹{upfront}\nवर्ष-2 किराया (+{esc}%): ₹{y2}/माह\nचेकलिस्ट: {done}/{total} पूर्ण"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// India 11-Month Leave & License / Residential Rental constants (2025-2026).
+// Monetary values are in INR internally.
+const CITIES = Object.freeze({
+  mh: {
+    id: 'mh',
+    code: 'MH',
+    defaultDepositMonths: 3,
+    minDepositMonths: 2,
+    maxDepositMonths: 6,
+    defaultEscalation: 5,
+    stampMethod: 'mh36a',
+    regFee11m: 1000,
+    regFee12m: 1000,
+    mandatoryReg11m: true,
+    mtaCapMonths: 2
+  },
+  ka: {
+    id: 'ka',
+    code: 'KA',
+    defaultDepositMonths: 6,
+    minDepositMonths: 2,
+    maxDepositMonths: 10,
+    defaultEscalation: 5,
+    stampMethod: 'ka30',
+    regFee11m: 0,
+    regFee12m: 1000,
+    mandatoryReg11m: false,
+    mtaCapMonths: 2
+  },
+  dl: {
+    id: 'dl',
+    code: 'DL',
+    defaultDepositMonths: 2,
+    minDepositMonths: 1,
+    maxDepositMonths: 4,
+    defaultEscalation: 10,
+    stampMethod: 'dl35',
+    regFee11m: 0,
+    regFee12m: 1100,
+    mandatoryReg11m: false,
+    mtaCapMonths: 2
+  },
+  tg: {
+    id: 'tg',
+    code: 'TG',
+    defaultDepositMonths: 2,
+    minDepositMonths: 2,
+    maxDepositMonths: 5,
+    defaultEscalation: 5,
+    stampMethod: 'tg31',
+    regFee11m: 0,
+    regFee12m: 500,
+    mandatoryReg11m: false,
+    mtaCapMonths: 2
+  },
+  tn: {
+    id: 'tn',
+    code: 'TN',
+    defaultDepositMonths: 6,
+    minDepositMonths: 3,
+    maxDepositMonths: 10,
+    defaultEscalation: 5,
+    stampMethod: 'tn35',
+    regFee11m: 500,
+    regFee12m: 1000,
+    mandatoryReg11m: true,
+    mtaCapMonths: 2
+  }
+});
+
+const CHECKLIST_ITEMS = Object.freeze([
+  { id: 'in-pan', phase: 'movein' },
+  { id: 'in-estamp', phase: 'movein' },
+  { id: 'in-inventory', phase: 'movein' },
+  { id: 'in-meters', phase: 'movein' },
+  { id: 'in-society', phase: 'movein' },
+  { id: 'in-paint', phase: 'movein' },
+  { id: 'out-notice', phase: 'moveout' },
+  { id: 'out-bills', phase: 'moveout' },
+  { id: 'out-gatepass', phase: 'moveout' },
+  { id: 'out-joint', phase: 'moveout' },
+  { id: 'out-keys', phase: 'moveout' },
+  { id: 'out-refund', phase: 'moveout' }
+]);
+
+function clampNumber(val, min, max, fallback) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function normalizeConfig(input = {}) {
+  const city = Object.hasOwn(CITIES, input.city) ? input.city : 'ka';
+  const preset = CITIES[city];
+  const monthlyRent = Math.round(clampNumber(input.monthlyRent, 3000, 500000, 35000));
+  const depositMonths = Math.round(clampNumber(input.depositMonths, 1, 10, preset.defaultDepositMonths));
+  const escalationPct = Math.round(clampNumber(input.escalationPct, 5, 10, preset.defaultEscalation));
+  const termMonths = Number(input.termMonths) === 12 ? 12 : 11;
+  const activePhase = input.activePhase === 'moveout' ? 'moveout' : 'movein';
+  const checks = {};
+  if (input.checks && typeof input.checks === 'object' && !Array.isArray(input.checks)) {
+    for (const item of CHECKLIST_ITEMS) {
+      if (input.checks[item.id] === true) checks[item.id] = true;
+    }
+  }
+  return { city, monthlyRent, depositMonths, escalationPct, termMonths, activePhase, checks };
+}
+
+function computeStampDuty(cityId, monthlyRent, depositAmount, termMonths) {
+  const totalRent = monthlyRent * termMonths;
+  switch (cityId) {
+    case 'mh': {
+      // Maharashtra Stamp Act Art. 36A (Leave & License): 0.25% of (total rent + 10% p.a. notional interest on refundable deposit), rounded up to ₹100.
+      const notionalInterest = 0.10 * depositAmount * (termMonths / 12);
+      const raw = (totalRent + notionalInterest) * 0.0025;
+      return Math.max(100, Math.ceil(raw / 100) * 100);
+    }
+    case 'ka': {
+      // Karnataka Stamp Act Art. 30 (lease <= 1 year): 0.5% of total annual rent, min ₹500 (unregistered 11m practice also uses ₹500 e-stamp).
+      return Math.max(500, Math.round(totalRent * 0.005));
+    }
+    case 'dl': {
+      // Delhi Stamp Act Art. 35 (lease <= 1 year): 2% of average annual rent for formal lease; market 11m unregistered practice often ₹100-₹500 e-stamp.
+      const avgAnnualRent = monthlyRent * 12;
+      return Math.max(100, Math.round(avgAnnualRent * 0.02));
+    }
+    case 'tg': {
+      // Telangana Stamp Act Art. 31 (lease <= 1 year): 0.4% of total rent.
+      return Math.max(100, Math.round(totalRent * 0.004));
+    }
+    case 'tn': {
+      // Tamil Nadu Stamp Act Art. 35 (lease <= 1 year): 1% of total rent.
+      return Math.max(100, Math.round(totalRent * 0.01));
+    }
+    default:
+      return 500;
+  }
+}
+
+function computeAgreement(config) {
+  const cfg = normalizeConfig(config);
+  const cityMeta = CITIES[cfg.city];
+  const depositAmount = cfg.monthlyRent * cfg.depositMonths;
+  const termTotalRent = cfg.monthlyRent * cfg.termMonths;
+  const stampDuty = computeStampDuty(cfg.city, cfg.monthlyRent, depositAmount, cfg.termMonths);
+  const regFee = cfg.termMonths >= 12 ? cityMeta.regFee12m : cityMeta.regFee11m;
+  const regMandatory = cfg.termMonths >= 12 || cityMeta.mandatoryReg11m;
+
+  const upfrontTotal = cfg.monthlyRent + depositAmount + stampDuty + regFee;
+  const year1Monthly = cfg.monthlyRent;
+  const year2Monthly = Math.round(cfg.monthlyRent * (1 + cfg.escalationPct / 100));
+  const year3Monthly = Math.round(year2Monthly * (1 + cfg.escalationPct / 100));
+  const year2MonthlyDelta = year2Monthly - year1Monthly;
+
+  const mtaCapAmount = cfg.monthlyRent * cityMeta.mtaCapMonths;
+  const excessOverMta = Math.max(0, depositAmount - mtaCapAmount);
+
+  // Income Tax Act Sec 194-IB: 2% TDS if monthly rent > ₹50,000 (effective Oct 1, 2024).
+  const tdsApplies = cfg.monthlyRent > 50000;
+  const tdsRatePct = 2;
+  const tdsTotal = tdsApplies ? Math.round(termTotalRent * 0.02) : 0;
+
+  const checkedCount = CHECKLIST_ITEMS.filter(item => cfg.checks[item.id] === true).length;
+
+  return {
+    config: cfg,
+    cityMeta,
+    depositAmount,
+    termTotalRent,
+    stampDuty,
+    regFee,
+    regMandatory,
+    upfrontTotal,
+    year1Monthly,
+    year2Monthly,
+    year3Monthly,
+    year2MonthlyDelta,
+    mtaCapAmount,
+    excessOverMta,
+    tdsApplies,
+    tdsRatePct,
+    tdsTotal,
+    checkedCount,
+    totalChecklist: CHECKLIST_ITEMS.length
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    CITIES,
+    CHECKLIST_ITEMS,
+    normalizeConfig,
+    computeStampDuty,
+    computeAgreement
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'in-rent-agreement.language';
+const stateKey = 'in-rent-agreement.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: 1,
+  city: 'ka',
+  monthlyRent: 35000,
+  depositMonths: 6,
+  escalationPct: 5,
+  termMonths: 11,
+  activePhase: 'movein',
+  checks: {}
+});
+
+let state = loadState();
+let lastUndoSnapshot = null;
+let toastTimer = 0;
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? 1800;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (options.canUndo && undoBtn) {
+    undoBtn.hidden = false;
+    toast.classList.add('has-action');
+  } else if (undoBtn) {
+    undoBtn.hidden = true;
+    toast.classList.remove('has-action');
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show', 'has-action');
+    if (undoBtn) undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('archive:in-rent-agreement:v001:' + stateKey);
+    if (!raw) return normalizeConfig(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_STATE);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:in-rent-agreement:v001:' + stateKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {
+    // Ignore storage quota or private mode restrictions cleanly.
+  }
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:in-rent-agreement:v001:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function formatInr(amount) {
+  return '₹' + Math.round(amount).toLocaleString('en-IN');
+}
+
+function svgEl(tag, attrs = {}, text = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text) node.textContent = text;
+  return node;
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+  el('appTitle').textContent = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'in-rent-agreement', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:in-rent-agreement:v001:' + storageKey, choice);
+    else localStorage.removeItem('archive:in-rent-agreement:v001:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+const shareBtn = el('share');
+if (shareBtn) {
+  shareBtn.onclick = async () => {
+    const t = messages[currentLang()];
+    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+    const title = document.title;
+    const summary = url ? `${title} — ${url}` : title;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(url ? { title, text: title, url } : { title, text: title });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(summary);
+        showToast(t.shareCopied);
+        return;
+      }
+    } catch {}
+    try {
+      const area = document.createElement('textarea');
+      area.value = summary;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      showToast(ok ? t.shareCopied : t.shareFailed);
+    } catch {
+      showToast(t.shareFailed);
+    }
+  };
+}
+
+function renderChart(res, t) {
+  const svg = el('rentSvg');
+  if (!svg) return;
+  const nodes = [];
+  const barX = 16;
+  const barW = 568;
+  const total = Math.max(1, res.upfrontTotal);
+  const wRent = (res.config.monthlyRent / total) * barW;
+  const wDep = (res.depositAmount / total) * barW;
+  const wStamp = Math.max(4, ((res.stampDuty + res.regFee) / total) * barW);
+
+  // Top stacked upfront bar
+  nodes.push(svgEl('rect', { x: barX, y: 16, width: wRent, height: 22, rx: 4, fill: '#5b8270' }));
+  nodes.push(svgEl('rect', { x: barX + wRent, y: 16, width: wDep, height: 22, fill: '#2f5746' }));
+  nodes.push(svgEl('rect', { x: barX + wRent + wDep, y: 16, width: Math.max(4, barW - wRent - wDep), height: 22, rx: 4, fill: '#d9a441' }));
+
+  const legendY = 55;
+  const items = [
+    { color: '#5b8270', label: `${t.heroBreakRent} ${Math.round((res.config.monthlyRent / total) * 100)}%`, x: 16 },
+    { color: '#2f5746', label: `${t.bdDeposit} ${Math.round((res.depositAmount / total) * 100)}%`, x: 196 },
+    { color: '#d9a441', label: `${t.heroBreakStamp} ${Math.max(1, Math.round(((res.stampDuty + res.regFee) / total) * 100))}%`, x: 406 }
+  ];
+  for (const item of items) {
+    nodes.push(svgEl('rect', { x: item.x, y: legendY - 9, width: 10, height: 10, rx: 2, fill: item.color }));
+    nodes.push(svgEl('text', { x: item.x + 15, y: legendY, fill: '#5b665e', 'font-size': 11.5 }, item.label));
+  }
+
+  // Divider
+  nodes.push(svgEl('line', { x1: 16, y1: 70, x2: 584, y2: 70, stroke: '#e2e0d5', 'stroke-width': 1 }));
+
+  // 3-Year Monthly Rent Escalation bars
+  const maxY3 = Math.max(1, res.year3Monthly);
+  const years = [
+    { label: t.escY1, val: res.year1Monthly, y: 86, fill: '#5b8270' },
+    { label: t.escY2, val: res.year2Monthly, y: 112, fill: '#2f5746' },
+    { label: t.escY3, val: res.year3Monthly, y: 138, fill: '#252f28' }
+  ];
+  for (const yr of years) {
+    nodes.push(svgEl('text', { x: 16, y: yr.y + 14, fill: '#5b665e', 'font-size': 12, 'font-weight': 600 }, yr.label));
+    const trackX = 78;
+    const maxW = 370;
+    const bw = Math.max(24, (yr.val / maxY3) * maxW);
+    nodes.push(svgEl('rect', { x: trackX, y: yr.y, width: maxW, height: 18, rx: 5, fill: '#ebe8dd' }));
+    nodes.push(svgEl('rect', { x: trackX, y: yr.y, width: bw, height: 18, rx: 5, fill: yr.fill }));
+    nodes.push(svgEl('text', { x: 460, y: yr.y + 14, fill: '#252f28', 'font-size': 12, 'font-weight': 700 }, formatInr(yr.val)));
+  }
+
+  svg.replaceChildren(...nodes);
+}
+
+function renderChecklist(res, t) {
+  const list = el('checklistItems');
+  if (!list) return;
+  const rows = [];
+  for (const item of CHECKLIST_ITEMS) {
+    if (item.phase !== state.activePhase) continue;
+    const done = state.checks[item.id] === true;
+    const li = document.createElement('li');
+    li.className = 'chk-row';
+    li.dataset.done = String(done);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chk-btn';
+    btn.setAttribute('role', 'checkbox');
+    btn.setAttribute('aria-checked', String(done));
+    btn.setAttribute('aria-label', t['item_' + item.id]);
+    const box = document.createElement('span');
+    box.className = 'chk-box';
+    if (done) {
+      const checkSvg = svgEl('svg', { class: 'chk-ico', viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+      checkSvg.append(svgEl('polyline', { points: '20 6 9 17 4 12' }));
+      box.append(checkSvg);
+    }
+    btn.append(box);
+
+    const label = document.createElement('span');
+    label.className = 'chk-text';
+    label.textContent = t['item_' + item.id];
+
+    const toggle = () => {
+      const nextChecks = { ...state.checks };
+      if (nextChecks[item.id]) delete nextChecks[item.id];
+      else nextChecks[item.id] = true;
+      state = normalizeConfig({ ...state, checks: nextChecks });
+      saveState();
+      render();
+    };
+    btn.onclick = e => {
+      e.stopPropagation();
+      toggle();
+    };
+    li.onclick = () => toggle();
+    li.append(btn, label);
+    rows.push(li);
+  }
+  list.replaceChildren(...rows);
+  el('checklistProgress').textContent = t.checklistCount
+    .replace('{done}', String(res.checkedCount))
+    .replace('{total}', String(res.totalChecklist));
+}
+
+function render() {
+  const t = messages[currentLang()];
+  const res = computeAgreement(state);
+  state = res.config;
+
+  // Status pills
+  const pill = el('statusPill');
+  if (state.termMonths >= 12) {
+    pill.dataset.status = 'alert';
+    pill.textContent = t.status12m;
+  } else if (res.cityMeta.mandatoryReg11m) {
+    pill.dataset.status = 'warn';
+    pill.textContent = t.statusMandatoryCity;
+  } else {
+    pill.dataset.status = 'safe';
+    pill.textContent = t.statusExempt;
+  }
+
+  const tdsPill = el('tdsPill');
+  tdsPill.dataset.tds = res.tdsApplies ? 'on' : 'off';
+  tdsPill.textContent = res.tdsApplies ? t.tdsNotice : t.tdsOk;
+
+  // Hero metrics
+  el('upfrontValue').textContent = formatInr(res.upfrontTotal);
+  el('hbRent').textContent = formatInr(state.monthlyRent);
+  el('hbDepositLabel').textContent = t.heroBreakDeposit.replace('{m}', String(state.depositMonths));
+  el('hbDeposit').textContent = formatInr(res.depositAmount);
+  el('hbStampReg').textContent = formatInr(res.stampDuty + res.regFee);
+
+  // Segmented active states
+  for (const btn of document.querySelectorAll('[data-city]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.city === state.city));
+  }
+  for (const btn of document.querySelectorAll('[data-term]')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.term) === state.termMonths));
+  }
+  for (const btn of document.querySelectorAll('[data-esc]')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.esc) === state.escalationPct));
+  }
+  for (const btn of document.querySelectorAll('[data-phase]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.phase === state.activePhase));
+  }
+
+  // Inputs sync
+  const rentInput = el('rent');
+  if (document.activeElement !== rentInput) rentInput.value = String(state.monthlyRent);
+  el('rentRange').value = String(Math.min(150000, Math.max(5000, state.monthlyRent)));
+
+  const depInput = el('deposit');
+  if (document.activeElement !== depInput) depInput.value = String(state.depositMonths);
+  el('depositRange').value = String(state.depositMonths);
+  el('mtaNote').textContent = t.depositMtaNote.replace('{mta}', res.mtaCapAmount.toLocaleString('en-IN'));
+  el('escReadout').textContent = state.escalationPct + '%';
+
+  // Breakdown
+  el('bdDeposit').textContent = formatInr(res.depositAmount);
+  el('bdStamp').textContent = formatInr(res.stampDuty);
+  el('bdReg').textContent = formatInr(res.regFee);
+  el('bdYear2Label').textContent = t.bdYear2.replace('{p}', String(state.escalationPct));
+  el('bdYear2').textContent = formatInr(res.year2Monthly);
+
+  const noteKey = 'stampNote' + state.city[0].toUpperCase() + state.city.slice(1);
+  el('stampMethodNote').textContent = t[noteKey] || '';
+
+  renderChart(res, t);
+  renderChecklist(res, t);
+}
+
+// Event wiring
+for (const btn of document.querySelectorAll('[data-city]')) {
+  btn.onclick = () => {
+    const city = btn.dataset.city;
+    const preset = CITIES[city];
+    state = normalizeConfig({
+      ...state,
+      city,
+      depositMonths: preset.defaultDepositMonths,
+      escalationPct: preset.defaultEscalation
+    });
+    saveState();
+    render();
+  };
+}
+
+for (const btn of document.querySelectorAll('[data-term]')) {
+  btn.onclick = () => {
+    state = normalizeConfig({ ...state, termMonths: Number(btn.dataset.term) });
+    saveState();
+    render();
+  };
+}
+
+for (const btn of document.querySelectorAll('[data-esc]')) {
+  btn.onclick = () => {
+    state = normalizeConfig({ ...state, escalationPct: Number(btn.dataset.esc) });
+    saveState();
+    render();
+  };
+}
+
+for (const btn of document.querySelectorAll('[data-phase]')) {
+  btn.onclick = () => {
+    state = normalizeConfig({ ...state, activePhase: btn.dataset.phase });
+    saveState();
+    render();
+  };
+}
+
+function updateRent(next) {
+  state = normalizeConfig({ ...state, monthlyRent: next });
+  saveState();
+  render();
+}
+
+el('rentDown').onclick = () => updateRent(state.monthlyRent - 2500);
+el('rentUp').onclick = () => updateRent(state.monthlyRent + 2500);
+el('rent').oninput = () => {
+  const v = Number(el('rent').value);
+  if (Number.isFinite(v) && v >= 3000) updateRent(v);
+};
+el('rent').onblur = () => { el('rent').value = String(state.monthlyRent); };
+el('rentRange').oninput = () => updateRent(Number(el('rentRange').value));
+
+function updateDeposit(next) {
+  state = normalizeConfig({ ...state, depositMonths: next });
+  saveState();
+  render();
+}
+
+el('depositDown').onclick = () => updateDeposit(state.depositMonths - 1);
+el('depositUp').onclick = () => updateDeposit(state.depositMonths + 1);
+el('deposit').oninput = () => {
+  const v = Number(el('deposit').value);
+  if (Number.isFinite(v) && v >= 1) updateDeposit(v);
+};
+el('deposit').onblur = () => { el('deposit').value = String(state.depositMonths); };
+el('depositRange').oninput = () => updateDeposit(Number(el('depositRange').value));
+
+el('copySummary').onclick = async () => {
+  const t = messages[currentLang()];
+  const res = computeAgreement(state);
+  const cityKey = 'city' + state.city[0].toUpperCase() + state.city.slice(1);
+  const text = t.summaryTemplate
+    .replace('{city}', t[cityKey])
+    .replace('{term}', String(state.termMonths))
+    .replace('{rent}', state.monthlyRent.toLocaleString('en-IN'))
+    .replace('{depM}', String(state.depositMonths))
+    .replace('{dep}', res.depositAmount.toLocaleString('en-IN'))
+    .replace('{stampReg}', (res.stampDuty + res.regFee).toLocaleString('en-IN'))
+    .replace('{upfront}', res.upfrontTotal.toLocaleString('en-IN'))
+    .replace('{esc}', String(state.escalationPct))
+    .replace('{y2}', res.year2Monthly.toLocaleString('en-IN'))
+    .replace('{done}', String(res.checkedCount))
+    .replace('{total}', String(res.totalChecklist));
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      showToast(t.copied);
+    } else {
+      showToast(t.copyFallback);
+    }
+  } catch {
+    showToast(t.copyFallback);
+  }
+};
+
+el('resetBtn').onclick = () => {
+  lastUndoSnapshot = { ...state, checks: { ...state.checks } };
+  state = normalizeConfig(DEFAULT_STATE);
+  saveState();
+  render();
+  showToast(messages[currentLang()].resetDone, { durationMs: 4200, canUndo: true });
+};
+
+el('clearChecks').onclick = () => {
+  lastUndoSnapshot = { ...state, checks: { ...state.checks } };
+  state = normalizeConfig({ ...state, checks: {} });
+  saveState();
+  render();
+  showToast(messages[currentLang()].checksCleared, { durationMs: 4200, canUndo: true });
+};
+
+undoBtn.onclick = () => {
+  if (!lastUndoSnapshot) return;
+  state = normalizeConfig(lastUndoSnapshot);
+  lastUndoSnapshot = null;
+  saveState();
+  render();
+  clearTimeout(toastTimer);
+  toast.classList.remove('show', 'has-action');
+  undoBtn.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+};
+
+document.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!dialog.open) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  }
+});
+
+window.addEventListener('error', () => {
+  showToast('Unexpected error. Use Reset if display looks wrong.', { durationMs: 3000 });
+});
+window.addEventListener('unhandledrejection', () => {
+  showToast('Unexpected error. Use Reset if display looks wrong.', { durationMs: 3000 });
+});
+
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'in-rent-agreement-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
