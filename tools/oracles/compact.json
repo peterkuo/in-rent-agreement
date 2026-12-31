@@ -1,0 +1,154 @@
+{
+  "appId": "in-rent-agreement",
+  "defaultEvaluationDate": "2026-06-01",
+  "defaults": {
+    "monthlyRentInr": "60000.00",
+    "leaseMonths": "12",
+    "propertyCategory": "residential",
+    "landlordPanProvided": "true",
+    "depositMonths": "2",
+    "annualEscalationPct": "5"
+  },
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": null,
+      "grouped": [
+        "60,000.00",
+        null
+      ],
+      "min": "100",
+      "max": "1000000000",
+      "extra": [
+        ["50000", 5000000],
+        ["50000.00", 5000000],
+        ["60000.00", 6000000],
+        ["50000.25", 5000025],
+        ["-1.00", null],
+        ["60000.123", null]
+      ],
+      "basis": "IN-RENT-AMOUNT: Strict positive INR monthly rent parser (1.00..10000000.00, 2 decimal places / paise, ungrouped, unsigned)"
+    },
+    "fields": {
+      "monthlyRentField": {
+        "field": "monthlyRentInr",
+        "outputId": "tds194IbInr",
+        "evaluationDate": "2026-06-01",
+        "valid": ["60000.00", 1440000],
+        "cases": [["", null], ["0.00", null], ["-100.00", null], ["10000000.01", null], ["60,000.00", null], ["60000.123", null]],
+        "basis": "Monthly rent in INR (1.00..10000000.00, ungrouped, <=2dp)"
+      },
+      "leaseMonthsField": {
+        "field": "leaseMonths",
+        "outputId": "annualRentInr",
+        "evaluationDate": "2026-06-01",
+        "valid": ["11", 66000000],
+        "cases": [["", null], ["0", null], ["-1", null], ["13", null], ["11.5", null]],
+        "basis": "Lease duration in financial year (integer 1..12 months)"
+      },
+      "propertyCategoryField": {
+        "field": "propertyCategory",
+        "outputId": "mtaCapMonths",
+        "evaluationDate": "2026-06-01",
+        "valid": ["commercial", 6],
+        "cases": [["", null], ["industrial", null], ["mixed", null]],
+        "basis": "MTA Section 11 property category enum (residential / commercial)"
+      },
+      "landlordPanField": {
+        "field": "landlordPanProvided",
+        "outputId": "tdsRatePct",
+        "evaluationDate": "2026-06-01",
+        "valid": ["false", 20],
+        "cases": [["", null], ["yes", null], ["1", null]],
+        "basis": "Landlord PAN furnished enum (true -> 2% / false -> 20% Sec 206AA)"
+      },
+      "depositMonthsField": {
+        "field": "depositMonths",
+        "outputId": "actualDepositInr",
+        "evaluationDate": "2026-06-01",
+        "valid": ["6", 36000000],
+        "cases": [["", null], ["-1", null], ["13", null], ["2.5", null]],
+        "basis": "Demanded security deposit in months of rent (integer 0..12)"
+      },
+      "annualEscalationField": {
+        "field": "annualEscalationPct",
+        "outputId": "year2MonthlyRentInr",
+        "evaluationDate": "2026-06-01",
+        "valid": ["10", 6600000],
+        "cases": [["", null], ["-1", null], ["21", null], ["5.5", null]],
+        "basis": "Annual rent escalation percentage (integer 0..20)"
+      }
+    },
+    "boundaries": {
+      "sec194Ib50kCliff": {
+        "field": "monthlyRentInr",
+        "outputId": "tdsApplicable",
+        "evaluationDate": "2026-06-01",
+        "before": ["49999.99", false],
+        "at": ["50000.00", false],
+        "after": ["50000.01", true],
+        "basis": "Income Tax Act Sec 194-IB threshold: monthly rent <= INR 50,000.00 pays INR 0 TDS; strictly > INR 50,000.00 triggers 2% (or 20% no-PAN) TDS"
+      },
+      "regAct12mCliff": {
+        "field": "leaseMonths",
+        "outputId": "registrationRequired",
+        "evaluationDate": "2026-06-01",
+        "before": ["10", false],
+        "at": ["11", false],
+        "after": ["12", true],
+        "basis": "Registration Act 1908 Sec 17: 11-month Leave & License is exempt (false); 12 months requires compulsory registration (true)"
+      },
+      "mtaResidential2mCliff": {
+        "field": "depositMonths",
+        "outputId": "exceedsMtaCap",
+        "evaluationDate": "2026-06-01",
+        "before": ["1", false],
+        "at": ["2", false],
+        "after": ["3", true],
+        "basis": "Model Tenancy Act Sec 11 residential deposit cap: <= 2 months is compliant (false); >= 3 months exceeds cap (true)"
+      }
+    }
+  },
+  "cases": [
+    ["O01", "LAW-SPEC Case 1: INR 50,000 exact, 12m, residential, PAN provided -> INR 0 TDS & MTA cap 1,00,000", {"monthlyRentInr": "50000.00"}, {"annualRentInr": 60000000, "tdsApplicable": false, "tdsRatePct": 2, "rawTdsInr": 0, "tdsCappedByLastMonth": false, "tds194IbInr": 0, "netLastMonthRentInr": 5000000, "mtaCapMonths": 2, "mtaDepositCapInr": 10000000, "actualDepositInr": 10000000, "exceedsMtaCap": false, "excessOverMtaInr": 0, "upfrontMoveInInr": 15000000, "year2MonthlyRentInr": 5250000, "registrationRequired": true}, "50,000 is not > 50,000 -> 0 TDS; 2m residential MTA cap = 1,00,000"],
+    ["O02", "LAW-SPEC Case 2: Defaults INR 60,000, 12m, residential, PAN provided -> 2% TDS = INR 14,400", {}, {"annualRentInr": 72000000, "tdsApplicable": true, "tdsRatePct": 2, "rawTdsInr": 1440000, "tdsCappedByLastMonth": false, "tds194IbInr": 1440000, "netLastMonthRentInr": 4560000, "mtaCapMonths": 2, "mtaDepositCapInr": 12000000, "actualDepositInr": 12000000, "exceedsMtaCap": false, "excessOverMtaInr": 0, "upfrontMoveInInr": 18000000, "year2MonthlyRentInr": 6300000, "registrationRequired": true}, "60,000*12=7,20,000; 2%=14,400; net last mo=45,600; 2m cap=1,20,000"],
+    ["O03", "LAW-SPEC Case 3: 11-month agreement at INR 80,000/mo, PAN provided -> 2% TDS = INR 17,600", {"monthlyRentInr": "80000.00", "leaseMonths": "11"}, {"annualRentInr": 88000000, "tdsApplicable": true, "tds194IbInr": 1760000, "netLastMonthRentInr": 6240000, "mtaCapMonths": 2, "mtaDepositCapInr": 16000000, "registrationRequired": false}, "80,000*11=8,80,000; 2%=17,600; 11m exempt from Reg. Act s.17"],
+    ["O04", "LAW-SPEC Case 4: Commercial INR 1,00,000/mo -> MTA commercial deposit cap 6m = INR 6,00,000", {"monthlyRentInr": "100000.00", "propertyCategory": "commercial", "depositMonths": "6"}, {"annualRentInr": 120000000, "tdsApplicable": true, "tds194IbInr": 2400000, "mtaCapMonths": 6, "mtaDepositCapInr": 60000000, "actualDepositInr": 60000000, "exceedsMtaCap": false, "excessOverMtaInr": 0, "upfrontMoveInInr": 70000000}, "Commercial MTA cap = 6 * 1,00,000 = 6,00,000; 2% TDS on 12L = 24,000"],
+    ["O05", "LAW-SPEC Case 5: INR 60,000, 12m, NO PAN -> 20% raw 1,44,000 capped at last month 60,000", {"landlordPanProvided": "false"}, {"annualRentInr": 72000000, "tdsApplicable": true, "tdsRatePct": 20, "rawTdsInr": 14400000, "tdsCappedByLastMonth": true, "tds194IbInr": 6000000, "netLastMonthRentInr": 0}, "20% of 7,20,000 = 1,44,000, capped at last month's rent 60,000 under Sec 194-IB(4)"],
+    ["O06", "LAW-SPEC Case 6: Short 3m tenancy at INR 60,000, NO PAN -> 20% = 36,000 (not capped)", {"leaseMonths": "3", "landlordPanProvided": "false"}, {"annualRentInr": 18000000, "tdsApplicable": true, "tdsRatePct": 20, "rawTdsInr": 3600000, "tdsCappedByLastMonth": false, "tds194IbInr": 3600000, "netLastMonthRentInr": 2400000, "registrationRequired": false}, "60,000*3=1,80,000; 20%=36,000 <= 60,000 -> uncapped; net last mo=24,000"],
+    ["O07", "Boundary INR 50,000.01 (1 paisa above Sec 194-IB cliff), 12m, PAN provided", {"monthlyRentInr": "50000.01"}, {"annualRentInr": 60000012, "tdsApplicable": true, "rawTdsInr": 1200000, "tds194IbInr": 1200000, "netLastMonthRentInr": 3800001}, "5000001*12=60000012; *2/100=1200000.24 -> 1200000 paise (INR 12,000.00)"],
+    ["O08", "Boundary INR 49,999.99 (1 paisa below cliff), 12m, NO PAN -> still INR 0 TDS", {"monthlyRentInr": "49999.99", "landlordPanProvided": "false"}, {"tdsApplicable": false, "tdsRatePct": 20, "rawTdsInr": 0, "tdsCappedByLastMonth": false, "tds194IbInr": 0, "netLastMonthRentInr": 4999999}, "Below 50,000 threshold: Sec 194-IB does not apply even without PAN"],
+    ["O09", "Boundary INR 50,000.00 exact, 12m, NO PAN -> still INR 0 TDS", {"monthlyRentInr": "50000.00", "landlordPanProvided": "false"}, {"tdsApplicable": false, "tdsRatePct": 20, "rawTdsInr": 0, "tdsCappedByLastMonth": false, "tds194IbInr": 0, "netLastMonthRentInr": 5000000}, "50,000.00 exact is not > 50,000 -> 0 TDS even without PAN"],
+    ["O10", "Boundary INR 50,000.01, 12m, NO PAN -> 20% capped at 50,000.01", {"monthlyRentInr": "50000.01", "landlordPanProvided": "false"}, {"annualRentInr": 60000012, "tdsApplicable": true, "rawTdsInr": 12000002, "tdsCappedByLastMonth": true, "tds194IbInr": 5000001, "netLastMonthRentInr": 0}, "60000012*20/100=12000002.4 -> 12000002 raw, capped at 5000001"],
+    ["O11", "No-PAN exact 5-month boundary (INR 60,000 * 5 * 20% = INR 60,000 == last month)", {"leaseMonths": "5", "landlordPanProvided": "false"}, {"annualRentInr": 30000000, "rawTdsInr": 6000000, "tdsCappedByLastMonth": false, "tds194IbInr": 6000000, "netLastMonthRentInr": 0}, "Exact 5m: 20% of 5m = 1m rent -> raw == monthlyRent, not strictly exceeding"],
+    ["O12", "No-PAN 6-month cap trigger (INR 60,000 * 6 * 20% = INR 72,000 > INR 60,000)", {"leaseMonths": "6", "landlordPanProvided": "false"}, {"annualRentInr": 36000000, "rawTdsInr": 7200000, "tdsCappedByLastMonth": true, "tds194IbInr": 6000000, "netLastMonthRentInr": 0}, "6m: 20% = 72,000 > 60,000 -> capped at 60,000"],
+    ["O13", "No-PAN 1-month stay at INR 1,00,000 -> 20% = 20,000 (uncapped)", {"monthlyRentInr": "100000.00", "leaseMonths": "1", "landlordPanProvided": "false"}, {"annualRentInr": 10000000, "rawTdsInr": 2000000, "tdsCappedByLastMonth": false, "tds194IbInr": 2000000, "netLastMonthRentInr": 8000000, "registrationRequired": false}, "1m at 1L: 20% = 20,000; net last mo = 80,000"],
+    ["O14", "No-PAN 4-month stay at INR 75,000 -> 20% = 60,000 (uncapped)", {"monthlyRentInr": "75000.00", "leaseMonths": "4", "landlordPanProvided": "false"}, {"annualRentInr": 30000000, "rawTdsInr": 6000000, "tdsCappedByLastMonth": false, "tds194IbInr": 6000000, "netLastMonthRentInr": 1500000}, "75,000*4=3L; 20%=60,000 < 75,000; net last mo=15,000"],
+    ["O15", "Residential deposit 6m exceeds MTA 2m cap (INR 35,000/mo Bengaluru practice)", {"monthlyRentInr": "35000.00", "depositMonths": "6"}, {"tdsApplicable": false, "tds194IbInr": 0, "mtaCapMonths": 2, "mtaDepositCapInr": 7000000, "actualDepositInr": 21000000, "exceedsMtaCap": true, "excessOverMtaInr": 14000000, "upfrontMoveInInr": 24500000}, "6m deposit = 2,10,000 vs 2m MTA cap 70,000 -> excess 1,40,000"],
+    ["O16", "Residential deposit exactly 2m at MTA cap (INR 35,000/mo)", {"monthlyRentInr": "35000.00", "depositMonths": "2"}, {"mtaDepositCapInr": 7000000, "actualDepositInr": 7000000, "exceedsMtaCap": false, "excessOverMtaInr": 0, "upfrontMoveInInr": 10500000}, "2m == 2m residential cap -> compliant"],
+    ["O17", "Residential deposit 3m exceeds MTA 2m cap by 1 month (INR 35,000/mo)", {"monthlyRentInr": "35000.00", "depositMonths": "3"}, {"mtaDepositCapInr": 7000000, "actualDepositInr": 10500000, "exceedsMtaCap": true, "excessOverMtaInr": 3500000}, "3m > 2m -> excess 35,000"],
+    ["O18", "Commercial deposit 6m exact at MTA cap (INR 1,20,000/mo)", {"monthlyRentInr": "120000.00", "propertyCategory": "commercial", "depositMonths": "6"}, {"mtaCapMonths": 6, "mtaDepositCapInr": 72000000, "actualDepositInr": 72000000, "exceedsMtaCap": false, "excessOverMtaInr": 0, "tds194IbInr": 2880000}, "6m == 6m commercial cap; 2% on 14.4L = 28,800"],
+    ["O19", "Commercial deposit 7m exceeds MTA 6m cap by 1 month (INR 1,20,000/mo)", {"monthlyRentInr": "120000.00", "propertyCategory": "commercial", "depositMonths": "7"}, {"mtaCapMonths": 6, "mtaDepositCapInr": 72000000, "actualDepositInr": 84000000, "exceedsMtaCap": true, "excessOverMtaInr": 12000000}, "7m > 6m commercial cap -> excess 1,20,000"],
+    ["O20", "Commercial deposit 5m under MTA 6m cap (INR 1,20,000/mo)", {"monthlyRentInr": "120000.00", "propertyCategory": "commercial", "depositMonths": "5"}, {"mtaCapMonths": 6, "mtaDepositCapInr": 72000000, "actualDepositInr": 60000000, "exceedsMtaCap": false, "excessOverMtaInr": 0}, "5m < 6m commercial cap -> compliant"],
+    ["O21", "Zero security deposit (0 months) at INR 60,000/mo", {"depositMonths": "0"}, {"actualDepositInr": 0, "exceedsMtaCap": false, "excessOverMtaInr": 0, "upfrontMoveInInr": 6000000}, "0 deposit -> upfront move-in equals 1st month's rent 60,000"],
+    ["O22", "Max 12m deposit on residential INR 50,000/mo", {"monthlyRentInr": "50000.00", "depositMonths": "12"}, {"actualDepositInr": 60000000, "mtaDepositCapInr": 10000000, "exceedsMtaCap": true, "excessOverMtaInr": 50000000, "upfrontMoveInInr": 65000000}, "12m deposit = 6L vs 2m cap 1L -> excess 5L"],
+    ["O23", "Max 12m deposit on commercial INR 50,000/mo", {"monthlyRentInr": "50000.00", "propertyCategory": "commercial", "depositMonths": "12"}, {"actualDepositInr": 60000000, "mtaDepositCapInr": 30000000, "exceedsMtaCap": true, "excessOverMtaInr": 30000000, "upfrontMoveInInr": 65000000}, "12m deposit = 6L vs 6m commercial cap 3L -> excess 3L"],
+    ["O24", "Registration Act s.17 boundary: 11-month agreement -> exempt", {"leaseMonths": "11"}, {"annualRentInr": 66000000, "tds194IbInr": 1320000, "registrationRequired": false}, "11m Leave & License exempt; 2% of 6.6L = 13,200"],
+    ["O25", "Registration Act s.17 boundary: 12-month agreement -> compulsory", {"leaseMonths": "12"}, {"annualRentInr": 72000000, "tds194IbInr": 1440000, "registrationRequired": true}, "12m lease requires compulsory registration"],
+    ["O26", "0% annual escalation (flat Year-2 rent)", {"annualEscalationPct": "0"}, {"year2MonthlyRentInr": 6000000}, "0% escalation keeps Year-2 rent at 60,000"],
+    ["O27", "10% annual escalation on INR 60,000 (Delhi NCR norm)", {"annualEscalationPct": "10"}, {"year2MonthlyRentInr": 6600000}, "60,000 * 1.10 = 66,000"],
+    ["O28", "20% max annual escalation on INR 75,000", {"monthlyRentInr": "75000.00", "annualEscalationPct": "20"}, {"year2MonthlyRentInr": 9000000}, "75,000 * 1.20 = 90,000"],
+    ["O29", "HALF_UP rounding on 2% TDS (INR 50,000.25 * 1m -> 100000.5 paise -> 100001)", {"monthlyRentInr": "50000.25", "leaseMonths": "1"}, {"annualRentInr": 5000025, "tdsApplicable": true, "rawTdsInr": 100001, "tds194IbInr": 100001, "netLastMonthRentInr": 4900024}, "5000025 * 2 / 100 = 100000.5 -> HALF_UP rounds to 100001 paise (INR 1,000.01)"],
+    ["O30", "HALF_UP rounding on Year-2 escalation (INR 55,555.55 * 107% -> 59,444.44)", {"monthlyRentInr": "55555.55", "annualEscalationPct": "7"}, {"year2MonthlyRentInr": 5944444}, "5555555 * 107 / 100 = 5944443.85 -> HALF_UP rounds to 5944444 paise"],
+    ["O31", "High-rent commercial office INR 5,00,000/mo, 12m, PAN provided, 6m deposit, 8% esc", {"monthlyRentInr": "500000.00", "propertyCategory": "commercial", "depositMonths": "6", "annualEscalationPct": "8"}, {"annualRentInr": 600000000, "tds194IbInr": 12000000, "netLastMonthRentInr": 38000000, "mtaCapMonths": 6, "mtaDepositCapInr": 300000000, "actualDepositInr": 300000000, "exceedsMtaCap": false, "upfrontMoveInInr": 350000000, "year2MonthlyRentInr": 54000000}, "5L*12=60L; 2% TDS=1.2L; 6m cap=30L; upfront=35L; Y2=5.4L"],
+    ["O32", "High-rent commercial office INR 5,00,000/mo, 12m, NO PAN -> capped at 5,00,000", {"monthlyRentInr": "500000.00", "propertyCategory": "commercial", "landlordPanProvided": "false", "depositMonths": "6"}, {"rawTdsInr": 120000000, "tdsCappedByLastMonth": true, "tds194IbInr": 50000000, "netLastMonthRentInr": 0}, "20% of 60L = 12L raw, capped at last month's rent 5L under Sec 194-IB(4)"],
+    ["O33", "Budget residential INR 15,000/mo, 11m, 2m deposit, 5% esc -> INR 0 TDS", {"monthlyRentInr": "15000.00", "leaseMonths": "11", "depositMonths": "2"}, {"annualRentInr": 16500000, "tdsApplicable": false, "tds194IbInr": 0, "mtaDepositCapInr": 3000000, "actualDepositInr": 3000000, "upfrontMoveInInr": 4500000, "year2MonthlyRentInr": 1575000, "registrationRequired": false}, "15k*11=1.65L; 0 TDS; 2m cap=30k; upfront=45k; Y2=15,750"],
+    ["O34", "Effective window start 2024-10-01: INR 1,50,000/mo, 11m, PAN provided -> 2% TDS = 33,000", {"monthlyRentInr": "150000.00", "leaseMonths": "11"}, {"annualRentInr": 165000000, "tdsApplicable": true, "tds194IbInr": 3300000, "netLastMonthRentInr": 11700000, "mtaDepositCapInr": 30000000, "registrationRequired": false}, "Amended 2% Sec 194-IB rate effective from 2024-10-01: 1.5L*11*2%=33,000", "2024-10-01"]
+  ]
+}

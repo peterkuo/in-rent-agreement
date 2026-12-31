@@ -1,0 +1,73 @@
+{
+  "slug": "in-rent-agreement",
+  "region": "IN",
+  "modelFamily": "M11",
+  "defaultLang": "en",
+  "themeColor": "#c2410c",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "IN 11-Month Rent Check (India)",
+  "displayNameZh": "印度 11 個月租約與押金清單",
+  "shortName": "IN Rent & TDS Calc",
+  "descriptionEn": "Calculate 2026 India rent agreement costs offline: Section 194-IB 2% TDS (> ₹50,000/mo) and 20% no-PAN TDS capped at last month's rent under Sec 194-IB(4), Model Tenancy Act deposit caps (2m residential / 6m commercial), Registration Act s.17 status, and Year-2 escalation.",
+  "langs": ["en", "hi", "zh-TW"],
+  "presets": {
+    "res60k": {
+      "monthlyRentInr": "60000.00",
+      "leaseMonths": "12",
+      "propertyCategory": "residential",
+      "landlordPanProvided": "true",
+      "depositMonths": "2",
+      "annualEscalationPct": "5"
+    },
+    "threshold50k": {
+      "monthlyRentInr": "50000.00",
+      "leaseMonths": "11",
+      "propertyCategory": "residential",
+      "landlordPanProvided": "true",
+      "depositMonths": "2",
+      "annualEscalationPct": "5"
+    },
+    "comm100k": {
+      "monthlyRentInr": "100000.00",
+      "leaseMonths": "12",
+      "propertyCategory": "commercial",
+      "landlordPanProvided": "true",
+      "depositMonths": "6",
+      "annualEscalationPct": "8"
+    },
+    "noPan60k": {
+      "monthlyRentInr": "60000.00",
+      "leaseMonths": "12",
+      "propertyCategory": "residential",
+      "landlordPanProvided": "false",
+      "depositMonths": "2",
+      "annualEscalationPct": "5"
+    }
+  },
+  "directoryNames": {
+    "en": "IN 11-Month Rent Check (India)",
+    "zh-TW": "印度 11 個月租約與押金清單",
+    "zh-CN": "印度 11 个月租约与押金清单",
+    "ja": "インド11ヶ月賃貸・敷金チェック",
+    "ko": "인도 11개월 임대·보증금 체크",
+    "es": "Control de alquiler 11 meses (India)",
+    "pt": "Guia de aluguel 11 meses (Índia)",
+    "fr": "Bail 11 mois et dépôt (Inde)",
+    "de": "11-Monats-Mietcheck (Indien)",
+    "it": "Verifica affitto 11 mesi (India)",
+    "ru": "Аренда 11 мес. и залог (Индия)",
+    "tr": "11 Aylık Kira ve Depozito (Hindistan)",
+    "ar": "فحص إيجار 11 شهرًا والتأمين (الهند)",
+    "hi": "भारत 11-माह किराया और जमा जांच",
+    "bn": "ভারত ১১-মাসের ভাড়া ও জামানত",
+    "id": "Cek Sewa 11 Bulan & Deposit (India)",
+    "vi": "Kiểm tra thuê nhà 11 tháng (Ấn Độ)",
+    "th": "เช็กสัญญาเช่า 11 เดือนและมัดจำ (อินเดีย)"
+  },
+  "lawScopeZh": "印度 2026 租屋與商業租約試算：所得稅法第 194-IB 條月租超過 ₹50,000 扣繳 2% TDS（無房東 PAN 依第 206AA 條 20% 並受第 194-IB(4) 條最後一個月租金上限限制）、《模範租賃法》第 11 條押金上限（住宅 2 個月／商業 6 個月）與登記法第 17 條之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "印度租約 Sec 194-IB 房租 TDS（2%／無 PAN 20% 上限）與 MTA 住宅 2 月／商業 6 月押金上限 2026 即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（194-IB TDS 扣繳額、MTA 法定押金上限、入住首期總現金）與完整明細",
+  "phoneReasonZh": "行動裝置快速試算印度房租 194-IB TDS 2%/20% 扣繳額與 MTA 住宅／商業押金上限",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 印度所得稅法 Sec 194-IB 與 MTA 法定條文、試算明細與 A4 列印存檔",
+  "juryNote": "Pending R1 audit"
+}

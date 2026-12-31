@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="IN 11-Month Rent Check — estimate Indian 11-month Leave &amp; License stamp duty, city-wise security deposit, annual escalation (5–10%), and move-in/move-out checklist offline.">
+  <meta name="theme-color" content="#c2410c">
+  <meta name="description" content="Calculate 2026 India rent agreement costs offline: Section 194-IB 2% TDS (> ₹50,000/mo) and 20% no-PAN TDS capped at last month's rent under Sec 194-IB(4), Model Tenancy Act deposit caps (2m residential / 6m commercial), and Registration Act s.17 status.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="IN 11-Month Rent Check">
-  <meta property="og:description" content="Indian 11-month Leave &amp; License stamp duty estimate, security deposit (2–10 months by city), 5–10% escalation, and move-out checklist.">
-  <title>IN 11-Month Rent Check</title>
+  <meta property="og:title" content="IN 11-Month Rent Check (India)">
+  <meta property="og:description" content="Offline 2026 India rent calculator: Sec 194-IB 2% / 20% no-PAN TDS (> ₹50k/mo), MTA 2m/6m deposit caps, Registration Act s.17, and Year-2 escalation.">
+  <title>IN Rent Agreement &amp; Sec 194-IB TDS (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
@@ -25,217 +29,199 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle">IN 11-Month Rent Check</strong>
-          <span class="region-badge" data-text="regionBadge">IN Only</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M6 18V9.5L12 5l6 4.5V18M9.5 18v-5h5v5" fill="none"></path>
+          </svg>
+          <strong data-text="appName">IN Rent &amp; Sec 194-IB TDS 2026</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">Sec 194-IB 2% / 20% No-PAN (&gt; ₹50k) · MTA 2m/6m Cap · Reg. Act s.17</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="in-rent-agreement-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
       </div>
     </header>
 
-    <section class="card hero-card" aria-live="polite">
-      <div class="hero-head">
-        <span class="label" data-text="heroLabel">Upfront move-in cash needed</span>
-        <div class="pill-group">
-          <span id="statusPill" class="status-pill" data-status="safe">11m · Reg. Act s.17 Exempt</span>
-          <span id="tdsPill" class="status-pill status-tds" data-tds="off">Below ₹50k TDS threshold</span>
-        </div>
-      </div>
-      <div class="hero-metric">
-        <output id="upfrontValue" dir="ltr">₹0</output>
-      </div>
-      <div class="hero-break">
-        <div class="hb-item">
-          <span class="muted" data-text="heroBreakRent">1st mo. rent</span>
-          <strong id="hbRent" class="num" dir="ltr">₹0</strong>
-        </div>
-        <div class="hb-item">
-          <span id="hbDepositLabel" class="muted">Deposit (6 mo.)</span>
-          <strong id="hbDeposit" class="num" dir="ltr">₹0</strong>
-        </div>
-        <div class="hb-item">
-          <span class="muted" data-text="heroBreakStamp">Stamp &amp; reg.</span>
-          <strong id="hbStampReg" class="num" dir="ltr">₹0</strong>
-        </div>
-      </div>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">India 2026 · Sec 194-IB (2% &gt; ₹50k/mo · 20% No-PAN capped at last mo.) &amp; MTA Sec 11 (2m Res / 6m Comm)</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="India Rent & TDS Summary">
+      <div class="ms-item"><span data-text="msTds">194-IB TDS</span><strong id="msTdsVal">₹14,400.00</strong></div>
+      <div class="ms-item"><span data-text="msMtaCap">MTA Cap</span><strong id="msMtaCapVal">₹1,20,000.00</strong></div>
+      <div class="ms-item"><span data-text="msUpfront">Move-In Cash</span><strong id="msUpfrontVal">₹1,80,000.00</strong></div>
     </section>
 
-    <section class="card controls-card">
-      <div class="field">
-        <span class="label" data-text="cityLabel">City / State Stamp Rules</span>
-        <div class="city-grid" role="group">
-          <button type="button" class="seg-btn" data-city="mh" data-text="cityMh">Mumbai / Pune (MH)</button>
-          <button type="button" class="seg-btn" data-city="ka" data-text="cityKa">Bengaluru (KA)</button>
-          <button type="button" class="seg-btn" data-city="dl" data-text="cityDl">Delhi NCR (DL)</button>
-          <button type="button" class="seg-btn" data-city="tg" data-text="cityTg">Hyderabad (TG)</button>
-          <button type="button" class="seg-btn" data-city="tn" data-text="cityTn">Chennai (TN)</button>
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Rent, Lease Term &amp; Landlord Profile (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
         </div>
-      </div>
 
-      <div class="field">
-        <span class="label" data-text="termLabel">Agreement Term</span>
-        <div class="mode-row" role="group">
-          <button type="button" class="mode-btn" data-term="11" data-text="term11">11 Months (Leave &amp; License)</button>
-          <button type="button" class="mode-btn" data-term="12" data-text="term12">12 Months (Triggers Reg. Act s.17)</button>
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="res60k" data-text="presetRes60k">Res ₹60k (2%)</button>
+          <button type="button" class="chip" data-preset="threshold50k" data-text="preset50k">₹50k Exempt</button>
+          <button type="button" class="chip" data-preset="comm100k" data-text="presetComm100k">Comm ₹1L (6m)</button>
+          <button type="button" class="chip" data-preset="noPan60k" data-text="presetNoPan">No PAN (20%)</button>
         </div>
-      </div>
 
-      <div class="num-grid">
-        <div class="field">
-          <label for="rent" class="label" data-text="rentLabel">Monthly Rent (INR)</label>
-          <div class="stepper">
-            <button id="rentDown" type="button" aria-label="-2500">−2.5k</button>
-            <input id="rent" type="number" inputmode="numeric" min="3000" max="500000" step="500" value="35000">
-            <button id="rentUp" type="button" aria-label="+2500">+2.5k</button>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="monthlyRentInr" data-text="lblRent">Monthly Rent (INR)</label>
+            <input id="monthlyRentInr" name="monthlyRentInr" type="text" inputmode="decimal" autocomplete="off" value="60000.00">
+            <small class="hint" data-text="hintRent">Monthly rent in INR (1–1,00,00,000, ungrouped). Strictly &gt; ₹50,000 triggers Sec 194-IB TDS.</small>
           </div>
-          <input id="rentRange" type="range" min="5000" max="150000" step="1000" value="35000" aria-label="Monthly Rent slider">
-        </div>
-
-        <div class="field">
-          <label for="deposit" class="label" data-text="depositLabel">Security Deposit (Months)</label>
-          <div class="stepper">
-            <button id="depositDown" type="button" aria-label="-1 month">−1m</button>
-            <input id="deposit" type="number" inputmode="numeric" min="1" max="10" step="1" value="6">
-            <button id="depositUp" type="button" aria-label="+1 month">+1m</button>
+          <div class="field">
+            <label for="leaseMonths" data-text="lblMonths">Lease Months (FY)</label>
+            <input id="leaseMonths" name="leaseMonths" type="text" inputmode="numeric" autocomplete="off" value="12">
+            <small class="hint" data-text="hintMonths">Months rented in financial year (1–12). 11m is Reg. Act s.17 exempt; 12m requires registration.</small>
           </div>
-          <input id="depositRange" type="range" min="1" max="10" step="1" value="6" aria-label="Deposit months slider">
-          <small id="mtaNote" class="muted num"></small>
+          <div class="field field-wide">
+            <label for="propertyCategory" data-text="lblCategory">Property Category (MTA)</label>
+            <select id="propertyCategory" name="propertyCategory">
+              <option value="residential" data-text="catResidential" selected>Residential (2m Cap)</option>
+              <option value="commercial" data-text="catCommercial">Commercial (6m Cap)</option>
+            </select>
+            <small class="hint" data-text="hintCategory">Model Tenancy Act Sec 11 caps security deposit at 2 months (residential) or 6 months (commercial).</small>
+          </div>
+          <div class="field field-wide">
+            <label for="landlordPanProvided" data-text="lblPan">Landlord PAN Furnished</label>
+            <select id="landlordPanProvided" name="landlordPanProvided">
+              <option value="true" data-text="panYes" selected>Yes — 2% Sec 194-IB</option>
+              <option value="false" data-text="panNo">No — 20% Sec 206AA</option>
+            </select>
+            <small class="hint" data-text="hintPan">Without landlord PAN, Sec 206AA applies 20% TDS, capped at last month's rent under Sec 194-IB(4).</small>
+          </div>
+          <div class="field">
+            <label for="depositMonths" data-text="lblDeposit">Deposit Demanded (Mo.)</label>
+            <input id="depositMonths" name="depositMonths" type="text" inputmode="numeric" autocomplete="off" value="2">
+            <small class="hint" data-text="hintDeposit">Months of security deposit requested (0–12). Compared automatically against MTA statutory cap.</small>
+          </div>
+          <div class="field">
+            <label for="annualEscalationPct" data-text="lblEscalation">Annual Escalation (%)</label>
+            <input id="annualEscalationPct" name="annualEscalationPct" type="text" inputmode="numeric" autocomplete="off" value="5">
+            <small class="hint" data-text="hintEscalation">Annual renewal increase (0–20%; typical Indian market norm is 5%–10%).</small>
+          </div>
         </div>
-      </div>
 
-      <div class="field">
-        <div class="esc-head">
-          <span class="label" data-text="escLabel">Annual Escalation (5–10%)</span>
-          <strong id="escReadout" class="num" dir="ltr">5%</strong>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
+          </div>
         </div>
-        <div class="esc-row" role="group">
-          <button type="button" class="pill-sm" data-esc="5">5%</button>
-          <button type="button" class="pill-sm" data-esc="6">6%</button>
-          <button type="button" class="pill-sm" data-esc="7">7%</button>
-          <button type="button" class="pill-sm" data-esc="8">8%</button>
-          <button type="button" class="pill-sm" data-esc="9">9%</button>
-          <button type="button" class="pill-sm" data-esc="10">10%</button>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Sec 194-IB TDS &amp; MTA Deposit Summary</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="card breakdown-card">
-      <div class="breakdown-grid">
-        <div class="bd-cell">
-          <span data-text="bdDeposit">Security Deposit</span>
-          <strong id="bdDeposit" class="num" dir="ltr">₹0</strong>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiTds">Sec 194-IB TDS (Form 26QC)</span>
+            <strong id="kpiTdsVal" class="kpi-value">₹14,400.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiMtaCap">MTA Statutory Deposit Cap</span>
+            <strong id="kpiMtaCapVal" class="kpi-value">₹1,20,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiUpfront">Move-In Upfront Cash</span>
+            <strong id="kpiUpfrontVal" class="kpi-value">₹1,80,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiNetLast">Net Last-Month Rent</span>
+            <strong id="kpiNetLastVal" class="kpi-value">₹45,600.00</strong>
+          </div>
         </div>
-        <div class="bd-cell">
-          <span data-text="bdStamp">Est. Stamp Duty</span>
-          <strong id="bdStamp" class="num" dir="ltr">₹0</strong>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Itemized 2026 Statutory Breakdown</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowAnnualRent">Total Rent (Selected Term)</dt><dd id="rowAnnualRentVal">—</dd></div>
+            <div><dt data-text="rowTdsStatus">Sec 194-IB Applicability &amp; Rate</dt><dd id="rowTdsStatusVal">—</dd></div>
+            <div><dt data-text="rowRawTds">Uncapped TDS (Rate × Term Rent)</dt><dd id="rowRawTdsVal">—</dd></div>
+            <div><dt data-text="rowFinalTds">Final TDS Payable (Form 26QC)</dt><dd id="rowFinalTdsVal">—</dd></div>
+            <div><dt data-text="rowNetLastMonth">Net Rent to Landlord (Last Month)</dt><dd id="rowNetLastMonthVal">—</dd></div>
+            <div><dt data-text="rowMtaCap">MTA Sec 11 Deposit Cap</dt><dd id="rowMtaCapVal">—</dd></div>
+            <div><dt data-text="rowActualDeposit">Demanded Security Deposit</dt><dd id="rowActualDepositVal">—</dd></div>
+            <div><dt data-text="rowExcessDeposit">Excess Above MTA Cap</dt><dd id="rowExcessDepositVal">—</dd></div>
+            <div><dt data-text="rowUpfront">Move-In Cash (1st Mo. + Deposit)</dt><dd id="rowUpfrontVal">—</dd></div>
+            <div><dt data-text="rowYear2Rent">Projected Year-2 Monthly Rent</dt><dd id="rowYear2RentVal">—</dd></div>
+            <div><dt data-text="rowRegStatus">Registration Act 1908 Sec 17</dt><dd id="rowRegStatusVal">—</dd></div>
+          </dl>
         </div>
-        <div class="bd-cell">
-          <span data-text="bdReg">Est. Reg. Fee</span>
-          <strong id="bdReg" class="num" dir="ltr">₹0</strong>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard blocked — select and copy the text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
         </div>
-        <div class="bd-cell">
-          <span id="bdYear2Label">Year-2 Rent (+5%)</span>
-          <strong id="bdYear2" class="num accent-text" dir="ltr">₹0</strong>
-        </div>
-      </div>
+      </section>
+    </div>
 
-      <p id="stampMethodNote" class="method-note"></p>
-
-      <div class="chart-head">
-        <h2 class="chart-title" data-text="escChartTitle">Upfront Mix &amp; 3-Year Rent Escalation</h2>
-      </div>
-      <div class="svg-wrap">
-        <svg id="rentSvg" viewBox="0 0 600 164" role="img" aria-label="Upfront cost breakdown and 3-year rent escalation chart"></svg>
-      </div>
-
-      <div class="action-row">
-        <button id="copySummary" type="button" class="btn-secondary">
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span data-text="copySummary">Copy summary</span>
-        </button>
-        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
-      </div>
-      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
-    </section>
-
-    <section class="card checklist-card">
-      <div class="chart-head">
-        <h2 class="chart-title" data-text="checklistTitle">Move-In &amp; Move-Out Checklist</h2>
-        <span id="checklistProgress" class="status-pill num" data-status="safe">0/12 done</span>
-      </div>
-
-      <div class="mode-row" role="tablist">
-        <button type="button" class="mode-btn" data-phase="movein" data-text="tabMoveIn">Before Signing &amp; Move-In</button>
-        <button type="button" class="mode-btn" data-phase="moveout" data-text="tabMoveOut">Move-Out &amp; Refund</button>
-      </div>
-
-      <ul id="checklistItems" class="checklist"></ul>
-
-      <div class="checklist-foot">
-        <button id="clearChecks" type="button" class="btn-ghost" data-text="clearChecks">Clear checks</button>
-      </div>
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Legal Basis (2026) &amp; Scope Limits</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.incometaxindia.gov.in/" target="_blank" rel="noopener noreferrer">Income Tax Department of India — Section 194-IB (2% TDS &gt; ₹50,000/mo eff. 1 Oct 2024; Sec 206AA 20% No-PAN capped at last month's rent under Sec 194-IB(4))</a></li>
+        <li><a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Housing &amp; Urban Affairs (MoHUA) — Model Tenancy Act, 2021 Sec 11 (2 Months Residential / 6 Months Commercial Deposit Cap)</a></li>
+        <li><a href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer">Legislative Department (India Code) — Registration Act, 1908 Sec 17 (Compulsory Registration for 12+ Month Leases)</a></li>
+      </ul>
     </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <button id="share" type="button" class="btn-share" data-text="share">Share</button>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Region &amp; Legal Basis (India)</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>in-rent-agreement-2026</code> · <span id="activeVersion">v003</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="in-rent-agreement.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatic online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check for updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=in-rent-agreement&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

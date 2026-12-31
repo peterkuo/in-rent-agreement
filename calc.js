@@ -1,198 +1,161 @@
-'use strict';
+/* Auto-generated single-engine calc.js by webapp-kit/tools/compile-calc.mjs (v1.2).
+ * Source of truth: tools/calculator-kit/descriptor.json -> calc-descriptor.js + calc-kit.js.
+ */
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  root.inRentAgreementCalc = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, (root) => {
+  'use strict';
 
-// India 11-Month Leave & License / Residential Rental constants (2025-2026).
-// Monetary values are in INR internally.
-const CITIES = Object.freeze({
-  mh: {
-    id: 'mh',
-    code: 'MH',
-    defaultDepositMonths: 3,
-    minDepositMonths: 2,
-    maxDepositMonths: 6,
-    defaultEscalation: 5,
-    stampMethod: 'mh36a',
-    regFee11m: 1000,
-    regFee12m: 1000,
-    mandatoryReg11m: true,
-    mtaCapMonths: 2
+  const CK = (typeof module === 'object' && module.exports)
+    ? require('./calc-kit.js')
+    : root.CalculatorKit;
+  const DESC = (typeof module === 'object' && module.exports)
+    ? require('./calc-descriptor.js')
+    : root.CalculatorDescriptor;
+
+  if (!CK || !DESC) {
+    throw new Error('in-rent-agreement: calc-kit.js and calc-descriptor.js must be loaded before calc.js');
+  }
+
+  const engine = CK.createCalculatorEngine(DESC);
+
+  const LAW_META = Object.freeze({
+    ruleSetId: "in-rent-agreement-2026",
+    region: "IN",
+    taxYear: 2026,
+    effectiveFrom: "2024-10-01",
+    effectiveTo: "2027-03-31",
+    reviewDue: "2027-04-01",
+    authority: "Income Tax Department of India & Ministry of Housing and Urban Affairs (MoHUA)",
+    officialUrl: "https://www.incometaxindia.gov.in/",
+    currency: "INR",
+    timeZone: "Asia/Kolkata"
+  });
+
+  const STORAGE_KEYS = Object.freeze({
+    stateV2: 'in-rent-agreement-state-v2',
+    mirrorV2: 'in-rent-agreement-mirror-v2',
+    optIn: 'in-rent-agreement-optin-v2',
+    optInGen: 'in-rent-agreement-optingen-v2',
+    lang: 'in-rent-agreement-lang-v1'
+  });
+
+  const DEFAULTS = Object.freeze({
+  "monthlyRentInr": "60000.00",
+  "leaseMonths": "12",
+  "propertyCategory": "residential",
+  "landlordPanProvided": "true",
+  "depositMonths": "2",
+  "annualEscalationPct": "5"
+});
+
+  const PRESETS = Object.freeze({
+  "res60k": {
+    "monthlyRentInr": "60000.00",
+    "leaseMonths": "12",
+    "propertyCategory": "residential",
+    "landlordPanProvided": "true",
+    "depositMonths": "2",
+    "annualEscalationPct": "5"
   },
-  ka: {
-    id: 'ka',
-    code: 'KA',
-    defaultDepositMonths: 6,
-    minDepositMonths: 2,
-    maxDepositMonths: 10,
-    defaultEscalation: 5,
-    stampMethod: 'ka30',
-    regFee11m: 0,
-    regFee12m: 1000,
-    mandatoryReg11m: false,
-    mtaCapMonths: 2
+  "threshold50k": {
+    "monthlyRentInr": "50000.00",
+    "leaseMonths": "11",
+    "propertyCategory": "residential",
+    "landlordPanProvided": "true",
+    "depositMonths": "2",
+    "annualEscalationPct": "5"
   },
-  dl: {
-    id: 'dl',
-    code: 'DL',
-    defaultDepositMonths: 2,
-    minDepositMonths: 1,
-    maxDepositMonths: 4,
-    defaultEscalation: 10,
-    stampMethod: 'dl35',
-    regFee11m: 0,
-    regFee12m: 1100,
-    mandatoryReg11m: false,
-    mtaCapMonths: 2
+  "comm100k": {
+    "monthlyRentInr": "100000.00",
+    "leaseMonths": "12",
+    "propertyCategory": "commercial",
+    "landlordPanProvided": "true",
+    "depositMonths": "6",
+    "annualEscalationPct": "8"
   },
-  tg: {
-    id: 'tg',
-    code: 'TG',
-    defaultDepositMonths: 2,
-    minDepositMonths: 2,
-    maxDepositMonths: 5,
-    defaultEscalation: 5,
-    stampMethod: 'tg31',
-    regFee11m: 0,
-    regFee12m: 500,
-    mandatoryReg11m: false,
-    mtaCapMonths: 2
-  },
-  tn: {
-    id: 'tn',
-    code: 'TN',
-    defaultDepositMonths: 6,
-    minDepositMonths: 3,
-    maxDepositMonths: 10,
-    defaultEscalation: 5,
-    stampMethod: 'tn35',
-    regFee11m: 500,
-    regFee12m: 1000,
-    mandatoryReg11m: true,
-    mtaCapMonths: 2
+  "noPan60k": {
+    "monthlyRentInr": "60000.00",
+    "leaseMonths": "12",
+    "propertyCategory": "residential",
+    "landlordPanProvided": "false",
+    "depositMonths": "2",
+    "annualEscalationPct": "5"
   }
 });
 
-const CHECKLIST_ITEMS = Object.freeze([
-  { id: 'in-pan', phase: 'movein' },
-  { id: 'in-estamp', phase: 'movein' },
-  { id: 'in-inventory', phase: 'movein' },
-  { id: 'in-meters', phase: 'movein' },
-  { id: 'in-society', phase: 'movein' },
-  { id: 'in-paint', phase: 'movein' },
-  { id: 'out-notice', phase: 'moveout' },
-  { id: 'out-bills', phase: 'moveout' },
-  { id: 'out-gatepass', phase: 'moveout' },
-  { id: 'out-joint', phase: 'moveout' },
-  { id: 'out-keys', phase: 'moveout' },
-  { id: 'out-refund', phase: 'moveout' }
-]);
+  const DEFAULT_EVAL_DATE = '2026-06-01';
 
-function clampNumber(val, min, max, fallback) {
-  const n = Number(val);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(max, Math.max(min, n));
-}
-
-function normalizeConfig(input = {}) {
-  const city = Object.hasOwn(CITIES, input.city) ? input.city : 'ka';
-  const preset = CITIES[city];
-  const monthlyRent = Math.round(clampNumber(input.monthlyRent, 3000, 500000, 35000));
-  const depositMonths = Math.round(clampNumber(input.depositMonths, 1, 10, preset.defaultDepositMonths));
-  const escalationPct = Math.round(clampNumber(input.escalationPct, 5, 10, preset.defaultEscalation));
-  const termMonths = Number(input.termMonths) === 12 ? 12 : 11;
-  const activePhase = input.activePhase === 'moveout' ? 'moveout' : 'movein';
-  const checks = {};
-  if (input.checks && typeof input.checks === 'object' && !Array.isArray(input.checks)) {
-    for (const item of CHECKLIST_ITEMS) {
-      if (input.checks[item.id] === true) checks[item.id] = true;
-    }
+  function createDefaultRuntimeState() {
+    return { ...DEFAULTS };
   }
-  return { city, monthlyRent, depositMonths, escalationPct, termMonths, activePhase, checks };
-}
 
-function computeStampDuty(cityId, monthlyRent, depositAmount, termMonths) {
-  const totalRent = monthlyRent * termMonths;
-  switch (cityId) {
-    case 'mh': {
-      // Maharashtra Stamp Act Art. 36A (Leave & License): 0.25% of (total rent + 10% p.a. notional interest on refundable deposit), rounded up to ₹100.
-      const notionalInterest = 0.10 * depositAmount * (termMonths / 12);
-      const raw = (totalRent + notionalInterest) * 0.0025;
-      return Math.max(100, Math.ceil(raw / 100) * 100);
+  function normalizeOutputVal(v) {
+    if (typeof v === 'bigint') {
+      const n = Number(v);
+      return Number.isSafeInteger(n) ? n : v.toString();
     }
-    case 'ka': {
-      // Karnataka Stamp Act Art. 30 (lease <= 1 year): 0.5% of total annual rent, min ₹500 (unregistered 11m practice also uses ₹500 e-stamp).
-      return Math.max(500, Math.round(totalRent * 0.005));
-    }
-    case 'dl': {
-      // Delhi Stamp Act Art. 35 (lease <= 1 year): 2% of average annual rent for formal lease; market 11m unregistered practice often ₹100-₹500 e-stamp.
-      const avgAnnualRent = monthlyRent * 12;
-      return Math.max(100, Math.round(avgAnnualRent * 0.02));
-    }
-    case 'tg': {
-      // Telangana Stamp Act Art. 31 (lease <= 1 year): 0.4% of total rent.
-      return Math.max(100, Math.round(totalRent * 0.004));
-    }
-    case 'tn': {
-      // Tamil Nadu Stamp Act Art. 35 (lease <= 1 year): 1% of total rent.
-      return Math.max(100, Math.round(totalRent * 0.01));
-    }
-    default:
-      return 500;
+    return v;
   }
-}
 
-function computeAgreement(config) {
-  const cfg = normalizeConfig(config);
-  const cityMeta = CITIES[cfg.city];
-  const depositAmount = cfg.monthlyRent * cfg.depositMonths;
-  const termTotalRent = cfg.monthlyRent * cfg.termMonths;
-  const stampDuty = computeStampDuty(cfg.city, cfg.monthlyRent, depositAmount, cfg.termMonths);
-  const regFee = cfg.termMonths >= 12 ? cityMeta.regFee12m : cityMeta.regFee11m;
-  const regMandatory = cfg.termMonths >= 12 || cityMeta.mandatoryReg11m;
+  function evaluate(input, options) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) {
+      return { ok: false, reason: 'invalid-input', errorField: null, errors: [] };
+    }
+    const evalDate = (options && Object.prototype.hasOwnProperty.call(options, 'evaluationDate') && options.evaluationDate !== undefined)
+      ? options.evaluationDate
+      : DEFAULT_EVAL_DATE;
 
-  const upfrontTotal = cfg.monthlyRent + depositAmount + stampDuty + regFee;
-  const year1Monthly = cfg.monthlyRent;
-  const year2Monthly = Math.round(cfg.monthlyRent * (1 + cfg.escalationPct / 100));
-  const year3Monthly = Math.round(year2Monthly * (1 + cfg.escalationPct / 100));
-  const year2MonthlyDelta = year2Monthly - year1Monthly;
+    const res = engine.evaluate(input, { evaluationDate: evalDate });
+    if (!res || !res.actionsAllowed) {
+      const firstErr = Array.isArray(res?.errors) && res.errors.length ? res.errors[0] : null;
+      return {
+        ok: false,
+        reason: res?.reason || firstErr?.code || 'validation-error',
+        errorField: res?.errorField || firstErr?.field || (res?.reason === 'invalid-evaluation-date' ? 'evaluationDate' : null),
+        errors: res?.errors || []
+      };
+    }
 
-  const mtaCapAmount = cfg.monthlyRent * cityMeta.mtaCapMonths;
-  const excessOverMta = Math.max(0, depositAmount - mtaCapAmount);
+    const out = {
+      ok: true,
+      ruleSetId: res.snapshot.ruleSetId,
+      evaluationDate: res.snapshot.evaluationDate
+    };
+    for (const [k, v] of Object.entries(res.snapshot.outputs || {})) {
+      out[k] = normalizeOutputVal(v);
+    }
+    return out;
+  }
 
-  // Income Tax Act Sec 194-IB: 2% TDS if monthly rent > ₹50,000 (effective Oct 1, 2024).
-  const tdsApplies = cfg.monthlyRent > 50000;
-  const tdsRatePct = 2;
-  const tdsTotal = tdsApplies ? Math.round(termTotalRent * 0.02) : 0;
+  function evaluateRuntimeWithDrafts(state, drafts, options) {
+    const merged = { ...(state || DEFAULTS), ...(drafts || {}) };
+    return evaluate(merged, options);
+  }
 
-  const checkedCount = CHECKLIST_ITEMS.filter(item => cfg.checks[item.id] === true).length;
+  function isValidStateV2(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
+    for (const k of Object.keys(DEFAULTS)) {
+      if (!Object.prototype.hasOwnProperty.call(raw, k)) return false;
+      if (typeof raw[k] !== 'string' && typeof raw[k] !== 'number') return false;
+    }
+    return evaluate(raw).ok === true;
+  }
 
-  return {
-    config: cfg,
-    cityMeta,
-    depositAmount,
-    termTotalRent,
-    stampDuty,
-    regFee,
-    regMandatory,
-    upfrontTotal,
-    year1Monthly,
-    year2Monthly,
-    year3Monthly,
-    year2MonthlyDelta,
-    mtaCapAmount,
-    excessOverMta,
-    tdsApplies,
-    tdsRatePct,
-    tdsTotal,
-    checkedCount,
-    totalChecklist: CHECKLIST_ITEMS.length
-  };
-}
-
-if (typeof module !== 'undefined') {
-  module.exports = {
-    CITIES,
-    CHECKLIST_ITEMS,
-    normalizeConfig,
-    computeStampDuty,
-    computeAgreement
-  };
-}
+  return Object.freeze({
+    LAW_META,
+    STORAGE_KEYS,
+    DEFAULTS,
+    PRESETS,
+    DEFAULT_EVAL_DATE,
+    createDefaultRuntimeState,
+    isValidStateV2,
+    compute: evaluate,
+    computeInRentAgreement: evaluate,
+    evaluateRuntimeWithDrafts
+  });
+});

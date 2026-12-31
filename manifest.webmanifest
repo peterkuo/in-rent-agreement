@@ -1,22 +1,29 @@
 {
-  "name": "IN 11-Month Rent Check",
-  "short_name": "IN Rent Check",
-  "lang": "en",
-  "start_url": "./",
+  "name": "IN 11-Month Rent Check (India)",
+  "short_name": "IN Rent & TDS Calc",
+  "description": "Calculate 2026 India rent agreement costs offline: Section 194-IB 2% TDS (> ₹50,000/mo) and 20% no-PAN TDS capped at last month's rent under Sec 194-IB(4), Model Tenancy Act deposit caps (2m residential / 6m commercial), Registration Act s.17 status, and Year-2 escalation.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f7f7f4",
+  "theme_color": "#c2410c",
   "icons": [
+    {
+      "src": "./icons/app-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "./icons/app-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "./icons/app-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

@@ -1,0 +1,275 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": null,
+    "grouped": [
+      "60,000.00",
+      null
+    ],
+    "min": "100",
+    "max": "1000000000",
+    "extra": [
+      [
+        "50000",
+        5000000
+      ],
+      [
+        "50000.00",
+        5000000
+      ],
+      [
+        "60000.00",
+        6000000
+      ],
+      [
+        "50000.25",
+        5000025
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "60000.123",
+        null
+      ]
+    ],
+    "basis": "IN-RENT-AMOUNT: Strict positive INR monthly rent parser (1.00..10000000.00, 2 decimal places / paise, ungrouped, unsigned)"
+  },
+  "fields": {
+    "monthlyRentField": {
+      "field": "monthlyRentInr",
+      "outputId": "tds194IbInr",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "60000.00",
+        1440000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "10000000.01",
+          null
+        ],
+        [
+          "60,000.00",
+          null
+        ],
+        [
+          "60000.123",
+          null
+        ]
+      ],
+      "basis": "Monthly rent in INR (1.00..10000000.00, ungrouped, <=2dp)"
+    },
+    "leaseMonthsField": {
+      "field": "leaseMonths",
+      "outputId": "annualRentInr",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "11",
+        66000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "13",
+          null
+        ],
+        [
+          "11.5",
+          null
+        ]
+      ],
+      "basis": "Lease duration in financial year (integer 1..12 months)"
+    },
+    "propertyCategoryField": {
+      "field": "propertyCategory",
+      "outputId": "mtaCapMonths",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "commercial",
+        6
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "industrial",
+          null
+        ],
+        [
+          "mixed",
+          null
+        ]
+      ],
+      "basis": "MTA Section 11 property category enum (residential / commercial)"
+    },
+    "landlordPanField": {
+      "field": "landlordPanProvided",
+      "outputId": "tdsRatePct",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "false",
+        20
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "yes",
+          null
+        ],
+        [
+          "1",
+          null
+        ]
+      ],
+      "basis": "Landlord PAN furnished enum (true -> 2% / false -> 20% Sec 206AA)"
+    },
+    "depositMonthsField": {
+      "field": "depositMonths",
+      "outputId": "actualDepositInr",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "6",
+        36000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "13",
+          null
+        ],
+        [
+          "2.5",
+          null
+        ]
+      ],
+      "basis": "Demanded security deposit in months of rent (integer 0..12)"
+    },
+    "annualEscalationField": {
+      "field": "annualEscalationPct",
+      "outputId": "year2MonthlyRentInr",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "10",
+        6600000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "21",
+          null
+        ],
+        [
+          "5.5",
+          null
+        ]
+      ],
+      "basis": "Annual rent escalation percentage (integer 0..20)"
+    }
+  },
+  "boundaries": {
+    "sec194Ib50kCliff": {
+      "field": "monthlyRentInr",
+      "outputId": "tdsApplicable",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "49999.99",
+        false
+      ],
+      "at": [
+        "50000.00",
+        false
+      ],
+      "after": [
+        "50000.01",
+        true
+      ],
+      "basis": "Income Tax Act Sec 194-IB threshold: monthly rent <= INR 50,000.00 pays INR 0 TDS; strictly > INR 50,000.00 triggers 2% (or 20% no-PAN) TDS"
+    },
+    "regAct12mCliff": {
+      "field": "leaseMonths",
+      "outputId": "registrationRequired",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "10",
+        false
+      ],
+      "at": [
+        "11",
+        false
+      ],
+      "after": [
+        "12",
+        true
+      ],
+      "basis": "Registration Act 1908 Sec 17: 11-month Leave & License is exempt (false); 12 months requires compulsory registration (true)"
+    },
+    "mtaResidential2mCliff": {
+      "field": "depositMonths",
+      "outputId": "exceedsMtaCap",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "1",
+        false
+      ],
+      "at": [
+        "2",
+        false
+      ],
+      "after": [
+        "3",
+        true
+      ],
+      "basis": "Model Tenancy Act Sec 11 residential deposit cap: <= 2 months is compliant (false); >= 3 months exceeds cap (true)"
+    }
+  }
+}

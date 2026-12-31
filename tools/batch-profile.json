@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IN-RENT-AMOUNT: Strict positive INR monthly rent parser (1.00..10000000.00, 2 decimal places / paise, ungrouped, unsigned)",
+      "regional": true
+    },
+    "monthlyRentField": {
+      "kind": "field",
+      "basis": "Monthly rent in INR (1.00..10000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "leaseMonthsField": {
+      "kind": "field",
+      "basis": "Lease duration in financial year (integer 1..12 months)",
+      "regional": true
+    },
+    "propertyCategoryField": {
+      "kind": "field",
+      "basis": "MTA Section 11 property category enum (residential / commercial)",
+      "regional": true
+    },
+    "landlordPanField": {
+      "kind": "field",
+      "basis": "Landlord PAN furnished enum (true -> 2% / false -> 20% Sec 206AA)",
+      "regional": true
+    },
+    "depositMonthsField": {
+      "kind": "field",
+      "basis": "Demanded security deposit in months of rent (integer 0..12)",
+      "regional": true
+    },
+    "annualEscalationField": {
+      "kind": "field",
+      "basis": "Annual rent escalation percentage (integer 0..20)",
+      "regional": true
+    },
+    "sec194Ib50kCliff": {
+      "kind": "boundary",
+      "basis": "Income Tax Act Sec 194-IB threshold: monthly rent <= INR 50,000.00 pays INR 0 TDS; strictly > INR 50,000.00 triggers 2% (or 20% no-PAN) TDS",
+      "regional": true
+    },
+    "regAct12mCliff": {
+      "kind": "boundary",
+      "basis": "Registration Act 1908 Sec 17: 11-month Leave & License is exempt (false); 12 months requires compulsory registration (true)",
+      "regional": true
+    },
+    "mtaResidential2mCliff": {
+      "kind": "boundary",
+      "basis": "Model Tenancy Act Sec 11 residential deposit cap: <= 2 months is compliant (false); >= 3 months exceeds cap (true)",
+      "regional": true
+    }
+  }
+}
