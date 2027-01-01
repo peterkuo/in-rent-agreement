@@ -101,7 +101,8 @@ const messages = {
     clearCorruptOnly: 'Clear corrupt data only',
     resetInputsToo: 'Clear data & reset inputs',
     clearFailedNotice: 'Could not clear browser storage — retry below.',
-    retryClear: 'Retry clear'
+    retryClear: 'Retry clear',
+    shareApp: "Share this app"
   },
   hi: {
     title: 'भारत किराया अनुबंध और धारा 194-IB TDS (2026)',
@@ -203,7 +204,8 @@ const messages = {
     clearCorruptOnly: 'केवल खराब डेटा मिटाएं',
     resetInputsToo: 'डेटा मिटाएं व इनपुट रीसेट करें',
     clearFailedNotice: 'ब्राउज़र स्टोरेज साफ़ नहीं हो सका — पुनः प्रयास करें।',
-    retryClear: 'पुनः प्रयास करें'
+    retryClear: 'पुनः प्रयास करें',
+    shareApp: "यह ऐप शेयर करें"
   },
   'zh-TW': {
     title: '印度租約押金與 Sec 194-IB 房租 TDS（2026）',
@@ -305,7 +307,8 @@ const messages = {
     clearCorruptOnly: '僅清除損毀資料',
     resetInputsToo: '清除資料並重設輸入',
     clearFailedNotice: '無法清除瀏覽器儲存資料 — 請重試。',
-    retryClear: '重新清除'
+    retryClear: '重新清除',
+    shareApp: "分享這個 App"
   }
 };
 

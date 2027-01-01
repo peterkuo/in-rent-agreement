@@ -10,7 +10,7 @@
   <meta property="og:title" content="IN 11-Month Rent Check (India)">
   <meta property="og:description" content="Offline 2026 India rent calculator: Sec 194-IB 2% / 20% no-PAN TDS (> ₹50k/mo), MTA 2m/6m deposit caps, Registration Act s.17, and Year-2 escalation.">
   <title>IN Rent Agreement &amp; Sec 194-IB TDS (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-CstSkEZ48asoeSfQBvFey6Ja84zmlirk5c/Ig+aC+i4=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-uvf3RS2TkFAxLMshvsh6KuL1/lDobMZanyexmXce9Qk=' 'sha256-Ja/Qm8kcXDwcoePPOpofk+qJVMk4qMXrL9P7EmiyRbs=' 'sha256-dgY9s3hM2i7hdvEUH23nS9HtLLqNt/h11559BkYrhV8='; style-src 'sha256-qMUNLXmlCHFzzvXUgXODHo3DkgaVKA5niZ9EMJ0yfAU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-kEm1cg/iNh+QHAzByMu6Su5B+GA6L8NWw4KcmYaANQ4=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-kbJT3jS6JZfoYqIceQNxvaJZbDXIPieonQOqI9PDEHU=' 'sha256-uvf3RS2TkFAxLMshvsh6KuL1/lDobMZanyexmXce9Qk=' 'sha256-Ja/Qm8kcXDwcoePPOpofk+qJVMk4qMXrL9P7EmiyRbs=' 'sha256-Ipe3Cdf2/HA3k7zdKl6aJiyiPYyuOgB4bYJt1uD6JWo='; style-src 'sha256-qMUNLXmlCHFzzvXUgXODHo3DkgaVKA5niZ9EMJ0yfAU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -634,9 +634,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <p data-text="fixedVersion"></p>
-  </dialog>
+    <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
+</dialog>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -742,7 +743,8 @@ const messages = {
     clearCorruptOnly: 'Clear corrupt data only',
     resetInputsToo: 'Clear data & reset inputs',
     clearFailedNotice: 'Could not clear browser storage — retry below.',
-    retryClear: 'Retry clear'
+    retryClear: 'Retry clear',
+    shareApp: "Share this app"
   },
   hi: {
     title: 'भारत किराया अनुबंध और धारा 194-IB TDS (2026)',
@@ -844,7 +846,8 @@ const messages = {
     clearCorruptOnly: 'केवल खराब डेटा मिटाएं',
     resetInputsToo: 'डेटा मिटाएं व इनपुट रीसेट करें',
     clearFailedNotice: 'ब्राउज़र स्टोरेज साफ़ नहीं हो सका — पुनः प्रयास करें।',
-    retryClear: 'पुनः प्रयास करें'
+    retryClear: 'पुनः प्रयास करें',
+    shareApp: "यह ऐप शेयर करें"
   },
   'zh-TW': {
     title: '印度租約押金與 Sec 194-IB 房租 TDS（2026）',
@@ -946,7 +949,8 @@ const messages = {
     clearCorruptOnly: '僅清除損毀資料',
     resetInputsToo: '清除資料並重設輸入',
     clearFailedNotice: '無法清除瀏覽器儲存資料 — 請重試。',
-    retryClear: '重新清除'
+    retryClear: '重新清除',
+    shareApp: "分享這個 App"
   }
 };
 
@@ -8519,6 +8523,20 @@ function mountCalculatorWorkbench(config) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
